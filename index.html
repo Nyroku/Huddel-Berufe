@@ -32,6 +32,8 @@
   @media (max-width: 700px) { .category-group { width: 100%; } }
   .recipe-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; margin-bottom: 4px; background: #161616; border: 1px solid #252525; border-radius: 3px; cursor: pointer; transition: all .15s; break-inside: avoid; }
   .recipe-item:hover { background: #1e1e1e; border-color: #3a3a3a; }
+  .recipe-item.highlight { border-color: #c8a84b; background: rgba(200,168,75,0.08); }
+  .recipe-item.dimmed { opacity: 0.3; }
   .recipe-name { font-size: 0.82rem; color: #ccc; }
   .recipe-desc { font-size: 0.72rem; color: #6aba6a; margin-left: 6px; font-style: italic; }
   .claimers { display: flex; flex-wrap: wrap; gap: 3px; max-width: 50%; justify-content: flex-end; align-items: center; }
@@ -39,6 +41,13 @@
   .claimer-tag .remove-btn { cursor: pointer; color: #c44; font-size: 0.72rem; line-height: 1; opacity: .5; transition: opacity .15s; }
   .claimer-tag .remove-btn:hover { opacity: 1; }
   .category-header { font-weight: 600; color: #888; font-size: 0.75rem; padding: 10px 10px 4px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #2a2a2a; margin-top: 6px; break-inside: avoid; }
+  .search-bar { margin-bottom: 14px; }
+  .search-bar input {
+    width: 100%; max-width: 400px; background: #1a1a1a; border: 1px solid #333;
+    color: #e0e0e0; padding: 8px 12px; font-family: inherit; font-size: 0.85rem;
+    border-radius: 4px;
+  }
+  .search-bar input:focus { outline: none; border-color: #555; }
   .empty-msg { text-align: center; color: #555; font-size: 0.85rem; padding: 35px; font-style: italic; }
   .loading { text-align: center; color: #555; padding: 60px; font-size: 0.9rem; }
   footer { text-align: center; padding: 20px; font-size: 0.7rem; color: #444; margin-top: 25px; }
@@ -76,6 +85,9 @@
 <div class="char-info" id="charInfo"></div>
 
 <div id="mainContent">
+  <div class="search-bar" id="searchBar" style="display:none;">
+    <input type="text" id="searchInput" placeholder="🔍 Search recipes…">
+  </div>
   <div class="loading">Loading…</div>
 </div>
 
@@ -148,7 +160,12 @@ async function loadClaims() {
 // ── Build Tabs ──
 function buildTabs() {
   const main = document.getElementById('mainContent');
+  const searchBar = document.getElementById('searchBar');
   main.innerHTML = '';
+  main.appendChild(searchBar);
+  searchBar.style.display = 'block';
+  document.getElementById('searchInput').addEventListener('input', filterRecipes);
+
   const tabsEl = document.createElement('div');
   tabsEl.className = 'tabs';
   main.appendChild(tabsEl);
@@ -213,6 +230,7 @@ function buildRecipeLists() {
       groups[cat].forEach(({ recipe: r, ri }) => {
         const li = document.createElement('div');
         li.className = 'recipe-item';
+        li.dataset.index = pi + '-' + ri;
         li.innerHTML = `
           <span class="recipe-name">${r.name}${r.desc ? `<span class="recipe-desc">${r.desc}</span>` : ''}</span>
           <span class="claimers" id="claim-${pi}-${ri}"></span>
@@ -238,6 +256,28 @@ function renderClaims() {
         const safeKey = key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         return `<span class="claimer-tag" style="color:${c.color}">${c.name}<span class="remove-btn" onclick="window._removeClaim(event,'${safeKey}')">✕</span></span>`;
       }).join('');
+    });
+  });
+}
+
+// ── Search / Filter ──
+function filterRecipes() {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  profKeys.forEach((prof, pi) => {
+    (professions[prof] || []).forEach((r, ri) => {
+      const el = document.getElementById('claim-' + pi + '-' + ri);
+      if (!el) return;
+      const li = el.closest('.recipe-item');
+      if (!li) return;
+      if (!query) {
+        li.classList.remove('highlight', 'dimmed');
+      } else {
+        const match = r.name.toLowerCase().includes(query) ||
+                      (r.desc || '').toLowerCase().includes(query) ||
+                      (r.category || '').toLowerCase().includes(query);
+        li.classList.toggle('highlight', match);
+        li.classList.toggle('dimmed', !match);
+      }
     });
   });
 }
