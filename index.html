@@ -5,146 +5,155 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WoW Forever – Professions & Recipes</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Cinzel:wght@400;600;700&display=swap');
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
   body {
-    background: #1a1210;
-    background-image: radial-gradient(ellipse at top, #2a1f1a 0%, #1a1210 70%);
-    color: #d4c5a0; font-family: 'Cinzel', serif; min-height: 100vh;
+    background: #0a0806;
+    background-image: radial-gradient(ellipse at top, #1a1410 0%, #0a0806 70%);
+    color: #e8dcc8;
+    font-family: 'Cinzel', serif;
+    min-height: 100vh;
   }
+
   header {
-    text-align: center; padding: 30px 20px 10px;
+    text-align: center; padding: 35px 20px 15px;
     border-bottom: 2px solid #8b7355;
-    background: linear-gradient(180deg, #0d0a08 0%, #1a1210 100%);
+    background: linear-gradient(180deg, #050403 0%, #0a0806 100%);
   }
   header h1 {
-    font-family: 'Cinzel Decorative', serif; font-size: 2.4rem; color: #c8aa6e;
-    text-shadow: 0 0 12px rgba(200,170,110,.4), 0 2px 4px #000; letter-spacing: 2px;
+    font-family: 'Uncial Antiqua', serif;
+    font-size: 2.6rem; color: #ffd700;
+    text-shadow: 0 0 15px rgba(255,215,0,.3), 0 3px 6px #000;
+    letter-spacing: 3px;
   }
-  header p { color: #8b7355; font-size: .85rem; margin-top: 4px; font-style: italic; }
+  header p { color: #a89070; font-size: .85rem; margin-top: 6px; font-style: italic; }
 
   .char-form {
-    max-width: 600px; margin: 20px auto; padding: 16px 20px;
-    background: linear-gradient(135deg, #2a2118, #1e1812);
-    border: 1px solid #5a4a35; border-radius: 6px;
-    display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; justify-content: center;
-    box-shadow: inset 0 0 20px rgba(0,0,0,.5), 0 0 8px rgba(0,0,0,.3);
+    max-width: 620px; margin: 24px auto; padding: 18px 22px;
+    background: linear-gradient(135deg, #1e1812, #141008);
+    border: 1px solid #6b5a40; border-radius: 6px;
+    display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; justify-content: center;
+    box-shadow: inset 0 0 25px rgba(0,0,0,.7), 0 0 12px rgba(0,0,0,.5);
   }
   .char-form label {
-    display: block; font-size: .7rem; color: #8b7355;
-    margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px;
+    display: block; font-size: .7rem; color: #a89070;
+    margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1.5px;
   }
   .char-form input, .char-form select {
-    background: #0d0a08; border: 1px solid #5a4a35; color: #d4c5a0;
-    padding: 8px 12px; font-family: 'Cinzel', serif; font-size: .9rem;
+    background: #080604; border: 1px solid #6b5a40; color: #e8dcc8;
+    padding: 9px 14px; font-family: 'Cinzel', serif; font-size: .9rem;
     border-radius: 3px; width: 180px;
   }
   .char-form input:focus, .char-form select:focus {
-    outline: none; border-color: #c8aa6e; box-shadow: 0 0 6px rgba(200,170,110,.3);
+    outline: none; border-color: #ffd700; box-shadow: 0 0 8px rgba(255,215,0,.25);
   }
   .char-form button {
     background: linear-gradient(180deg, #3a2f20, #2a2118);
-    border: 1px solid #8b7355; color: #c8aa6e;
-    padding: 8px 20px; font-family: 'Cinzel', serif; font-size: .85rem;
-    cursor: pointer; border-radius: 3px; transition: all .2s;
+    border: 1px solid #8b7355; color: #ffd700;
+    padding: 9px 24px; font-family: 'Cinzel', serif; font-size: .85rem; font-weight: 700;
+    cursor: pointer; border-radius: 3px; transition: all .2s; letter-spacing: 1px;
   }
   .char-form button:hover {
     background: linear-gradient(180deg, #4a3f2a, #3a2f20);
-    box-shadow: 0 0 10px rgba(200,170,110,.3);
+    box-shadow: 0 0 12px rgba(255,215,0,.25);
   }
-  .char-info { text-align: center; margin-top: 8px; font-size: .8rem; color: #8b7355; min-height: 1.2em; }
+  .char-info {
+    text-align: center; margin-top: 10px; font-size: .85rem;
+    color: #a89070; min-height: 1.4em;
+  }
 
-  .tabs-container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; }
+  .tabs-container { max-width: 1100px; margin: 24px auto; padding: 0 15px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }
   .tab-btn {
-    background: linear-gradient(180deg, #2a2118, #1a1410);
-    border: 1px solid #5a4a35; border-bottom: none;
-    color: #8b7355; padding: 10px 16px;
-    font-family: 'Cinzel', serif; font-size: .78rem;
-    cursor: pointer; border-radius: 4px 4px 0 0; transition: all .2s; white-space: nowrap;
+    background: linear-gradient(180deg, #1e1812, #12100c);
+    border: 1px solid #6b5a40; border-bottom: none;
+    color: #a89070; padding: 11px 18px;
+    font-family: 'Cinzel', serif; font-size: .8rem; font-weight: 600;
+    cursor: pointer; border-radius: 5px 5px 0 0; transition: all .2s; white-space: nowrap;
   }
-  .tab-btn:hover { color: #c8aa6e; background: #2a2118; }
+  .tab-btn:hover { color: #ffd700; background: #2a2118; }
   .tab-btn.active {
-    color: #c8aa6e; background: #1e1812;
-    border-color: #c8aa6e; box-shadow: 0 -2px 8px rgba(200,170,110,.15);
+    color: #ffd700; background: #141008;
+    border-color: #ffd700; box-shadow: 0 -3px 10px rgba(255,215,0,.15);
   }
 
   .tab-content {
     display: none;
-    background: linear-gradient(135deg, #1e1812, #1a1410);
-    border: 1px solid #5a4a35; border-radius: 0 6px 6px 6px;
-    padding: 20px; min-height: 300px;
-    box-shadow: inset 0 0 30px rgba(0,0,0,.4);
+    background: linear-gradient(135deg, #141008, #0e0c08);
+    border: 1px solid #6b5a40; border-radius: 0 6px 6px 6px;
+    padding: 22px; min-height: 300px;
+    box-shadow: inset 0 0 35px rgba(0,0,0,.6);
   }
   .tab-content.active { display: block; }
   .tab-content h2 {
-    color: #c8aa6e; font-size: 1.1rem; margin-bottom: 15px;
-    padding-bottom: 8px; border-bottom: 1px solid #3a2f20;
-    text-shadow: 0 0 6px rgba(200,170,110,.2);
+    color: #ffd700; font-size: 1.15rem; margin-bottom: 16px;
+    padding-bottom: 10px; border-bottom: 1px solid #3a2f20;
+    text-shadow: 0 0 8px rgba(255,215,0,.2);
   }
+
+  .add-recipe-form {
+    display: flex; gap: 8px; margin-bottom: 18px; align-items: center;
+    padding: 12px; background: rgba(20,35,20,.5); border: 1px dashed #4a8a4a; border-radius: 4px;
+  }
+  .add-recipe-form input {
+    background: #080604; border: 1px solid #4a8a4a; color: #e8dcc8;
+    padding: 7px 12px; font-family: 'Cinzel', serif; font-size: .82rem; border-radius: 3px; flex: 1;
+  }
+  .add-recipe-form input:focus { outline: none; border-color: #8aba8a; box-shadow: 0 0 6px rgba(100,200,100,.2); }
+  .add-recipe-form button {
+    background: linear-gradient(180deg, #2a3a2a, #1a2a1a);
+    border: 1px solid #4a8a4a; color: #8aba8a;
+    padding: 7px 16px; font-family: 'Cinzel', serif; font-size: .78rem; font-weight: 600;
+    cursor: pointer; border-radius: 3px; transition: all .2s; white-space: nowrap;
+  }
+  .add-recipe-form button:hover { background: #3a4a3a; box-shadow: 0 0 8px rgba(100,200,100,.25); }
 
   .recipe-list { list-style: none; columns: 2; column-gap: 30px; }
   @media (max-width: 700px) { .recipe-list { columns: 1; } }
 
   .recipe-item {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 7px 10px; margin-bottom: 4px;
-    background: rgba(30,24,18,.6); border: 1px solid #2a2118;
+    padding: 8px 12px; margin-bottom: 5px;
+    background: rgba(20,18,12,.8); border: 1px solid #2a2118;
     border-radius: 3px; cursor: pointer; transition: all .15s; break-inside: avoid;
   }
-  .recipe-item:hover { background: rgba(42,33,24,.8); border-color: #5a4a35; }
-  .recipe-name { font-size: .82rem; color: #b8a880; }
-  .recipe-level { font-size: .65rem; color: #5a4a35; margin-left: 6px; }
-  .recipe-item.custom { border-color: #3a5a3a; background: rgba(30,40,30,.5); }
-  .recipe-item.custom:hover { background: rgba(40,50,40,.7); }
+  .recipe-item:hover { background: rgba(35,30,20,.9); border-color: #6b5a40; }
+  .recipe-item.custom { border-color: #4a8a4a; background: rgba(15,25,15,.7); }
+  .recipe-item.custom:hover { background: rgba(25,40,25,.8); }
 
-  .claimers { display: flex; flex-wrap: wrap; gap: 3px; max-width: 55%; justify-content: flex-end; }
+  .recipe-name { font-size: .84rem; color: #e0d5b8; }
+  .recipe-desc { font-size: .7rem; color: #8aba8a; margin-left: 8px; font-style: italic; }
+
+  .claimers { display: flex; flex-wrap: wrap; gap: 4px; max-width: 50%; justify-content: flex-end; }
   .claimer-tag {
-    font-size: .68rem; padding: 2px 6px; border-radius: 3px;
-    background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.1);
+    font-size: .7rem; padding: 3px 7px; border-radius: 3px;
+    background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.15);
     white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
   }
   .claimer-tag .remove-btn {
-    cursor: pointer; color: #a33; font-size: .75rem;
+    cursor: pointer; color: #c44; font-size: .75rem;
     line-height: 1; opacity: .6; transition: opacity .15s;
   }
   .claimer-tag .remove-btn:hover { opacity: 1; }
 
-  .add-recipe-form {
-    display: flex; gap: 8px; margin-bottom: 15px; align-items: center;
-    padding: 10px; background: rgba(20,30,20,.4); border: 1px dashed #3a5a3a; border-radius: 4px;
+  .empty-msg {
+    text-align: center; color: #5a4a35; font-size: .85rem; padding: 40px;
+    font-style: italic;
   }
-  .add-recipe-form input {
-    background: #0d0a08; border: 1px solid #3a5a3a; color: #d4c5a0;
-    padding: 6px 10px; font-family: 'Cinzel', serif; font-size: .8rem; border-radius: 3px; flex: 1;
-  }
-  .add-recipe-form input[type="number"] { width: 60px; }
-  .add-recipe-form input:focus { outline: none; border-color: #6a9a6a; }
-  .add-recipe-form button {
-    background: linear-gradient(180deg, #2a3a2a, #1a2a1a);
-    border: 1px solid #4a6a4a; color: #8aba8a;
-    padding: 6px 14px; font-family: 'Cinzel', serif; font-size: .75rem;
-    cursor: pointer; border-radius: 3px; transition: all .2s; white-space: nowrap;
-  }
-  .add-recipe-form button:hover { background: #3a4a3a; box-shadow: 0 0 6px rgba(100,180,100,.2); }
-  .add-recipe-form.hidden { display: none; }
 
-  .custom-remove {
-    cursor: pointer; color: #5a8a5a; font-size: .7rem; margin-left: 4px; opacity: .5;
-  }
-  .custom-remove:hover { opacity: 1; color: #8aba8a; }
-
-  footer { text-align: center; padding: 20px; font-size: .7rem; color: #3a2f20; margin-top: 30px; }
+  footer { text-align: center; padding: 24px; font-size: .7rem; color: #4a3a25; margin-top: 30px; }
   ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: #1a1210; }
-  ::-webkit-scrollbar-thumb { background: #5a4a35; border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: #0a0806; }
+  ::-webkit-scrollbar-thumb { background: #6b5a40; border-radius: 4px; }
 </style>
 </head>
 <body>
 
 <header>
   <h1>⚔ WoW Forever ⚔</h1>
-  <p>Professions & Recipes – Endgame Edition</p>
+  <p>Professions & Recipes</p>
 </header>
 
 <div class="char-form">
@@ -189,190 +198,20 @@ const classColors = {
 };
 
 const professions = {
-  'Alchemy': [
-    { name:'Super Healing Potion', level:50 },
-    { name:'Super Mana Potion', level:50 },
-    { name:'Super Strength Potion', level:50 },
-    { name:'Super Agility Potion', level:50 },
-    { name:'Super Intellect Potion', level:50 },
-    { name:'Super Stamina Potion', level:50 },
-    { name:'Super Spirit Potion', level:50 },
-    { name:'Elixir of the Mongoose', level:40 },
-    { name:'Elixir of Water Breathing', level:40 },
-    { name:'Elixir of Fireproofing', level:40 },
-    { name:'Elixir of Defense', level:40 },
-    { name:'Elixir of Giants', level:55 },
-    { name:'Elixir of Giant Growth', level:55 },
-    { name:'Elixir of Firepower', level:55 },
-    { name:'Elixir of Mana', level:55 },
-    { name:'Elixir of Wisdom', level:55 },
-    { name:'Elixir of Protection', level:55 },
-    { name:'Elixir of Mind Quickening', level:55 },
-    { name:'Elixir of Deflection', level:55 },
-    { name:'Elixir of Black Magic', level:55 },
-    { name:'Elixir of the Mountain Giant', level:60 },
-    { name:'Elixir of Dragon Blood', level:60 },
-    { name:'Transmute: Mithril to Iron', level:30 },
-    { name:'Transmute: Adamantite to Mithril', level:45 },
-    { name:'Transmute: Water to Healing Potion', level:35 },
-    { name:'Transmute: Water to Mana Potion', level:35 },
-    { name:'Alchemical Bomb', level:1 },
-    { name:'Alchemical Charge', level:30 },
-    { name:'Alchemical Flux', level:30 }
-  ],
-  'Engineering': [
-    { name:'Rocket Boots', level:40 },
-    { name:'Turbo Boots', level:40 },
-    { name:'Goblin Sapper Charge', level:40 },
-    { name:'Goblin Zip Line', level:40 },
-    { name:'Goggles of Sighting', level:30 },
-    { name:'Glimmering Eye', level:30 },
-    { name:'Goblin Mortar', level:30 },
-    { name:'Rocket Launcher', level:50 },
-    { name:'Flak Cannon', level:50 },
-    { name:'Goblin Mortar Mk II', level:50 },
-    { name:'Goblin Glider Mk II', level:50 },
-    { name:'Goblin Jumper Cables Mk II', level:50 },
-    { name:'Goblin Rocket Launcher', level:50 },
-    { name:'Goblin Turbocharger Mk II', level:50 },
-    { name:'Goblin Zip Gun Mk II', level:50 },
-    { name:'Goggles of Sighting Mk II', level:50 },
-    { name:'Glimmering Eye Mk II', level:50 },
-    { name:'Flak Cannon Mk II', level:60 },
-    { name:'Goblin Death Ray', level:60 },
-    { name:'Goblin Rocket Launcher Mk II', level:60 },
-    { name:'Gnome Rocket Helmet', level:50 },
-    { name:'Gnome Rocket Helmet Mk II', level:60 },
-    { name:'Gnome Turbocharger Mk II', level:60 },
-    { name:'Gnome Mortar Shell Mk II', level:50 },
-    { name:'Gnome Rocket Launcher Mk II', level:60 }
-  ],
-  'Enchanting': [
-    { name:'Enchant Weapon – Super Agility', level:50 },
-    { name:'Enchant Weapon – Super Strength', level:50 },
-    { name:'Enchant Weapon – Super Intellect', level:50 },
-    { name:'Enchant Weapon – Super Spirit', level:50 },
-    { name:'Enchant Weapon – Super Stamina', level:50 },
-    { name:'Enchant Weapon – Super Healing Power', level:50 },
-    { name:'Enchant Weapon – Super Damage', level:50 },
-    { name:'Enchant Weapon – Super Spell Damage', level:50 },
-    { name:'Enchant Weapon – Major Agility', level:60 },
-    { name:'Enchant Weapon – Major Strength', level:60 },
-    { name:'Enchant Weapon – Major Intellect', level:60 },
-    { name:'Enchant Weapon – Major Spirit', level:60 },
-    { name:'Enchant Weapon – Major Stamina', level:60 },
-    { name:'Enchant Weapon – Major Healing Power', level:60 },
-    { name:'Enchant Weapon – Major Damage', level:60 },
-    { name:'Enchant Weapon – Major Spell Damage', level:60 },
-    { name:'Enchant Armor – Super Agility', level:50 },
-    { name:'Enchant Armor – Super Strength', level:50 },
-    { name:'Enchant Armor – Super Intellect', level:50 },
-    { name:'Enchant Armor – Super Spirit', level:50 },
-    { name:'Enchant Armor – Super Stamina', level:50 },
-    { name:'Enchant Armor – Super Health', level:50 },
-    { name:'Enchant Armor – Super Mana', level:50 },
-    { name:'Enchant Armor – Major Agility', level:60 },
-    { name:'Enchant Armor – Major Strength', level:60 },
-    { name:'Enchant Armor – Major Intellect', level:60 },
-    { name:'Enchant Armor – Major Spirit', level:60 },
-    { name:'Enchant Armor – Major Stamina', level:60 },
-    { name:'Enchant Armor – Major Health', level:60 },
-    { name:'Enchant Armor – Major Mana', level:60 }
-  ],
-  'Leatherworking': [
-    { name:'Thick Leather Belt', level:50 },
-    { name:'Thick Leather Bracers', level:50 },
-    { name:'Thick Leather Boots', level:50 },
-    { name:'Thick Leather Chestpiece', level:50 },
-    { name:'Thick Leather Gloves', level:50 },
-    { name:'Thick Leather Helm', level:50 },
-    { name:'Thick Leather Leggings', level:50 },
-    { name:'Thick Leather Pauldrons', level:50 },
-    { name:'Thick Leather Shoulders', level:50 },
-    { name:'Thick Leather Tunic', level:50 },
-    { name:'Heavy Leather Belt', level:60 },
-    { name:'Heavy Leather Bracers', level:60 },
-    { name:'Heavy Leather Boots', level:60 },
-    { name:'Heavy Leather Chestpiece', level:60 },
-    { name:'Heavy Leather Gloves', level:60 },
-    { name:'Heavy Leather Helm', level:60 },
-    { name:'Heavy Leather Leggings', level:60 },
-    { name:'Heavy Leather Pauldrons', level:60 },
-    { name:'Heavy Leather Shoulders', level:60 },
-    { name:'Heavy Leather Tunic', level:60 }
-  ],
-  'Blacksmithing': [
-    { name:'Adamantite Band', level:45 },
-    { name:'Adamantite Buckle', level:45 },
-    { name:'Adamantite Chain', level:45 },
-    { name:'Adamantite Cuirass', level:45 },
-    { name:'Adamantite Dagger', level:45 },
-    { name:'Adamantite Gauntlets', level:45 },
-    { name:'Adamantite Helm', level:45 },
-    { name:'Adamantite Leggings', level:45 },
-    { name:'Adamantite Pauldrons', level:45 },
-    { name:'Adamantite Shield', level:45 },
-    { name:'Adamantite Sword', level:45 },
-    { name:'Titanium Band', level:60 },
-    { name:'Titanium Buckle', level:60 },
-    { name:'Titanium Chain', level:60 },
-    { name:'Titanium Cuirass', level:60 },
-    { name:'Titanium Dagger', level:60 },
-    { name:'Titanium Gauntlets', level:60 },
-    { name:'Titanium Helm', level:60 },
-    { name:'Titanium Leggings', level:60 },
-    { name:'Titanium Pauldrons', level:60 },
-    { name:'Titanium Shield', level:60 },
-    { name:'Titanium Sword', level:60 }
-  ],
-  'Tailoring': [
-    { name:'Runecloth Belt', level:50 },
-    { name:'Runecloth Bracers', level:50 },
-    { name:'Runecloth Boots', level:50 },
-    { name:'Runecloth Chestpiece', level:50 },
-    { name:'Runecloth Gloves', level:50 },
-    { name:'Runecloth Helm', level:50 },
-    { name:'Runecloth Leggings', level:50 },
-    { name:'Runecloth Pauldrons', level:50 },
-    { name:'Runecloth Shoulders', level:50 },
-    { name:'Runecloth Tunic', level:50 },
-    { name:'Felcloth Belt', level:60 },
-    { name:'Felcloth Bracers', level:60 },
-    { name:'Felcloth Boots', level:60 },
-    { name:'Felcloth Chestpiece', level:60 },
-    { name:'Felcloth Gloves', level:60 },
-    { name:'Felcloth Helm', level:60 },
-    { name:'Felcloth Leggings', level:60 },
-    { name:'Felcloth Pauldrons', level:60 },
-    { name:'Felcloth Shoulders', level:60 },
-    { name:'Felcloth Tunic', level:60 }
-  ],
-  'Cooking': [
-    { name:'Smoked Salmon', level:1 },
-    { name:'Smoked Trout', level:1 },
-    { name:'Smoked Perch', level:1 },
-    { name:'Smoked Carp', level:1 },
-    { name:'Smoked Pike', level:1 },
-    { name:'Smoked Eel', level:1 },
-    { name:'Smoked Catfish', level:1 },
-    { name:'Smoked Dorado', level:1 },
-    { name:'Grilled Lobster', level:1 },
-    { name:'Grilled Crab', level:1 },
-    { name:'Boiled Crab', level:1 },
-    { name:'Boiled Lobster', level:1 },
-    { name:'Fried Crab', level:1 },
-    { name:'Fried Lobster', level:1 },
-    { name:'Lightly Salted Fish', level:1 }
-  ]
+  'Alchemy': [],
+  'Engineering': [],
+  'Enchanting': [],
+  'Leatherworking': [],
+  'Blacksmithing': [],
+  'Tailoring': [],
+  'Cooking': []
 };
 
-// ── State (localStorage = persistent) ──
 let charName = localStorage.getItem('wow_charName') || '';
 let charClass = localStorage.getItem('wow_charClass') || '';
 let claims = JSON.parse(localStorage.getItem('wow_claims') || '{}');
 let customRecipes = JSON.parse(localStorage.getItem('wow_customRecipes') || '{}');
 
-// ── Build Tabs ──
 const tabsEl = document.getElementById('tabs');
 const panelsEl = document.getElementById('tabPanels');
 const profKeys = Object.keys(professions);
@@ -390,17 +229,17 @@ profKeys.forEach((prof, i) => {
   panel.dataset.prof = prof;
 
   const addForm = document.createElement('div');
-  addForm.className = 'add-recipe-form hidden';
+  addForm.className = 'add-recipe-form';
   addForm.id = 'addForm-' + i;
   addForm.innerHTML = `
     <input type="text" id="addName-${i}" placeholder="Recipe name…" maxlength="60">
-    <input type="number" id="addLevel-${i}" placeholder="Lv" min="1" max="60" style="width:60px">
+    <input type="text" id="addDesc-${i}" placeholder="Description (e.g. +25 Agi)" maxlength="40">
     <button onclick="addCustomRecipe(${i})">+ Add</button>
   `;
   panel.appendChild(addForm);
 
   const h2 = document.createElement('h2');
-  h2.textContent = `📜 ${prof} – Endgame Recipes`;
+  h2.textContent = `📜 ${prof}`;
   panel.appendChild(h2);
 
   const ul = document.createElement('ul');
@@ -415,15 +254,19 @@ function buildRecipeLists() {
     const list = document.getElementById('list-' + pi);
     list.innerHTML = '';
     const all = [...professions[prof], ...(customRecipes[prof] || [])];
+    if (all.length === 0) {
+      list.innerHTML = '<li class="empty-msg">No recipes yet – add one above.</li>';
+      return;
+    }
     all.forEach((r, ri) => {
       const li = document.createElement('li');
       li.className = 'recipe-item' + (r.custom ? ' custom' : '');
       li.innerHTML = `
-        <span class="recipe-name">${r.name} <span class="recipe-level">Lv ${r.level}</span>${r.custom ? `<span class="custom-remove" onclick="removeCustomRecipe(event,${pi},'${r.name.replace(/'/g,"\\'")}')" title="Remove recipe">✕</span>` : ''}</span>
+        <span class="recipe-name">${r.name}${r.desc ? `<span class="recipe-desc">${r.desc}</span>` : ''}</span>
         <span class="claimers" id="claim-${pi}-${ri}"></span>
       `;
       li.onclick = (e) => {
-        if (e.target.classList.contains('remove-btn') || e.target.classList.contains('custom-remove')) return;
+        if (e.target.classList.contains('remove-btn')) return;
         claimRecipe(prof, r.name, pi, ri);
       };
       list.appendChild(li);
@@ -450,7 +293,6 @@ function saveChar() {
   localStorage.setItem('wow_charName', charName);
   localStorage.setItem('wow_charClass', charClass);
   updateCharInfo();
-  toggleAddForms();
   renderClaims();
 }
 
@@ -462,37 +304,19 @@ function updateCharInfo() {
   }
 }
 
-function toggleAddForms() {
-  const show = !!(charName && charClass);
-  profKeys.forEach((_, i) => {
-    document.getElementById('addForm-' + i).classList.toggle('hidden', !show);
-  });
-}
-
 function addCustomRecipe(pi) {
   const name = document.getElementById('addName-' + pi).value.trim();
-  const level = parseInt(document.getElementById('addLevel-' + pi).value) || 1;
+  const desc = document.getElementById('addDesc-' + pi).value.trim();
   if (!name) return;
   const prof = profKeys[pi];
   if (!customRecipes[prof]) customRecipes[prof] = [];
   if (!customRecipes[prof].find(r => r.name === name)) {
-    customRecipes[prof].push({ name, level, custom: true });
+    customRecipes[prof].push({ name, desc: desc || '', custom: true });
     localStorage.setItem('wow_customRecipes', JSON.stringify(customRecipes));
     buildRecipeLists();
   }
   document.getElementById('addName-' + pi).value = '';
-  document.getElementById('addLevel-' + pi).value = '';
-}
-
-function removeCustomRecipe(e, pi, name) {
-  e.stopPropagation();
-  const prof = profKeys[pi];
-  customRecipes[prof] = (customRecipes[prof] || []).filter(r => r.name !== name);
-  const key = prof + '|' + name;
-  delete claims[key];
-  localStorage.setItem('wow_customRecipes', JSON.stringify(customRecipes));
-  localStorage.setItem('wow_claims', JSON.stringify(claims));
-  buildRecipeLists();
+  document.getElementById('addDesc-' + pi).value = '';
 }
 
 function claimRecipe(prof, recipe, pi, ri) {
@@ -539,12 +363,10 @@ function renderClaims() {
   });
 }
 
-// Restore on load
 if (charName && charClass) {
   document.getElementById('charName').value = charName;
   document.getElementById('charClass').value = charClass;
   updateCharInfo();
-  toggleAddForms();
 }
 buildRecipeLists();
 </script>
