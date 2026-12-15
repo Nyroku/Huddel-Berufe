@@ -26,8 +26,10 @@
   .tab-content { display: none; background: #1a1a1a; border: 1px solid #333; border-radius: 0 4px 4px 4px; padding: 18px; min-height: 250px; }
   .tab-content.active { display: block; }
   .tab-content h2 { color: #f5f5f5; font-size: 1rem; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #2a2a2a; }
-  .recipe-list { list-style: none; padding: 0; columns: 2; column-gap: 24px; }
-  @media (max-width: 700px) { .recipe-list { columns: 1; } }
+  .recipe-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
+  @media (max-width: 700px) { .recipe-list { flex-direction: column; gap: 0; } }
+  .category-group { width: calc(50% - 12px); break-inside: avoid; }
+  @media (max-width: 700px) { .category-group { width: 100%; } }
   .recipe-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; margin-bottom: 4px; background: #161616; border: 1px solid #252525; border-radius: 3px; cursor: pointer; transition: all .15s; break-inside: avoid; }
   .recipe-item:hover { background: #1e1e1e; border-color: #3a3a3a; }
   .recipe-name { font-size: 0.82rem; color: #ccc; }
@@ -81,7 +83,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDPJ0VU8BBXC-6T2rGdA2JacbSJoC8ttdQ",
@@ -124,20 +126,23 @@ async function init() {
   }
 }
 
-// ── Load all claims from Firestore ──
+// ── Load all claims from Firestore (parallel) ──
 async function loadClaims() {
   allClaims = {};
+  const promises = [];
   for (const prof of profKeys) {
     for (const r of (professions[prof] || [])) {
       const key = prof + '|' + r.name;
-      try {
-        const snap = await getDoc(doc(db, 'claims', key));
-        if (snap.exists() && snap.data().claimers) {
-          allClaims[key] = snap.data().claimers;
-        }
-      } catch (e) { /* skip */ }
+      promises.push(
+        getDoc(doc(db, 'claims', key)).then(snap => {
+          if (snap.exists() && snap.data().claimers) {
+            allClaims[key] = snap.data().claimers;
+          }
+        }).catch(() => {})
+      );
     }
   }
+  await Promise.all(promises);
 }
 
 // ── Build Tabs ──
@@ -185,7 +190,6 @@ function buildRecipeLists() {
       return;
     }
 
-    // Group by category, preserving original index
     const groups = {};
     const groupOrder = [];
     recipes.forEach((r, ri) => {
@@ -197,23 +201,27 @@ function buildRecipeLists() {
       groups[cat].push({ recipe: r, ri });
     });
 
-    // Render groups
     groupOrder.forEach(cat => {
-      const header = document.createElement('li');
+      const group = document.createElement('div');
+      group.className = 'category-group';
+
+      const header = document.createElement('div');
       header.className = 'category-header';
       header.textContent = cat;
-      list.appendChild(header);
+      group.appendChild(header);
 
       groups[cat].forEach(({ recipe: r, ri }) => {
-        const li = document.createElement('li');
+        const li = document.createElement('div');
         li.className = 'recipe-item';
         li.innerHTML = `
           <span class="recipe-name">${r.name}${r.desc ? `<span class="recipe-desc">${r.desc}</span>` : ''}</span>
           <span class="claimers" id="claim-${pi}-${ri}"></span>
         `;
         li.onclick = () => claimRecipe(prof, r.name, pi, ri);
-        list.appendChild(li);
+        group.appendChild(li);
       });
+
+      list.appendChild(group);
     });
   });
   renderClaims();
@@ -226,9 +234,10 @@ function renderClaims() {
       const el = document.getElementById('claim-' + pi + '-' + ri);
       if (!el) return;
       const names = allClaims[key] || [];
-      el.innerHTML = names.map(c =>
-        `<span class="claimer-tag" style="color:${c.color}">${c.name}<span class="remove-btn" onclick="window._removeClaim(event,'${key}')">✕</span></span>`
-      ).join('');
+      el.innerHTML = names.map(c => {
+        const safeKey = key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<span class="claimer-tag" style="color:${c.color}">${c.name}<span class="remove-btn" onclick="window._removeClaim(event,'${safeKey}')">✕</span></span>`;
+      }).join('');
     });
   });
 }
