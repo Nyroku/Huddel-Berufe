@@ -1,0 +1,89 @@
+{
+  "Alchemy": [
+    { "name": "Elixir of Giants", "desc": "+150 Agi" },
+    { "name": "Elixir of Dragon Blood", "desc": "+150 Str" },
+    { "name": "Elixir of the Mountain Giant", "desc": "+150 Sta" },
+    { "name": "Elixir of Firepower", "desc": "+150 Int" },
+    { "name": "Elixir of Wisdom", "desc": "+150 Int" },
+    { "name": "Elixir of Protection", "desc": "+150 Sta" },
+    { "name": "Elixir of Mind Quickening", "desc": "+150 Spi" },
+    { "name": "Elixir of Deflection", "desc": "+150 Agi" },
+    { "name": "Elixir of Black Magic", "desc": "+150 Int" },
+    { "name": "Super Healing Potion", "desc": "+800 HP" },
+    { "name": "Super Mana Potion", "desc": "+800 Mana" },
+    { "name": "Super Strength Potion", "desc": "+25 Str" },
+    { "name": "Super Agility Potion", "desc": "+25 Agi" },
+    { "name": "Super Intellect Potion", "desc": "+25 Int" },
+    { "name": "Super Stamina Potion", "desc": "+25 Sta" },
+    { "name": "Super Spirit Potion", "desc": "+25 Spi" }
+  ],
+  "Engineering": [
+    { "name": "Goblin Rocket Launcher Mk II", "desc": "" },
+    { "name": "Goblin Death Ray", "desc": "" },
+    { "name": "Flak Cannon Mk II", "desc": "" },
+    { "name": "Rocket Boots", "desc": "" },
+    { "name": "Goblin Turbocharger Mk II", "desc": "" },
+    { "name": "Goblin Mortar Mk II", "desc": "" },
+    { "name": "Gnome Rocket Helmet Mk II", "desc": "" }
+  ],
+  "Enchanting": [
+    { "name": "Enchant Weapon – Major Agility", "desc": "+15 Agi" },
+    { "name": "Enchant Weapon – Major Strength", "desc": "+15 Str" },
+    { "name": "Enchant Weapon – Major Intellect", "desc": "+15 Int" },
+    { "name": "Enchant Weapon – Major Spirit", "desc": "+15 Spi" },
+    { "name": "Enchant Weapon – Major Stamina", "desc": "+15 Sta" },
+    { "name": "Enchant Weapon – Major Healing Power", "desc": "+15 He" },
+    { "name": "Enchant Weapon – Major Damage", "desc": "+15 Dmg" },
+    { "name": "Enchant Weapon – Major Spell Damage", "desc": "+15 SD" },
+    { "name": "Enchant Armor – Major Agility", "desc": "+15 Agi" },
+    { "name": "Enchant Armor – Major Strength", "desc": "+15 Str" },
+    { "name": "Enchant Armor – Major Intellect", "desc": "+15 Int" },
+    { "name": "Enchant Armor – Major Spirit", "desc": "+15 Spi" },
+    { "name": "Enchant Armor – Major Stamina", "desc": "+15 Sta" },
+    { "name": "Enchant Armor – Major Health", "desc": "+150 HP" },
+    { "name": "Enchant Armor – Major Mana", "desc": "+150 Mana" }
+  ],
+  "Leatherworking": [
+    { "name": "Heavy Leather Belt", "desc": "" },
+    { "name": "Heavy Leather Bracers", "desc": "" },
+    { "name": "Heavy Leather Boots", "desc": "" },
+    { "name": "Heavy Leather Chestpiece", "desc": "" },
+    { "name": "Heavy Leather Gloves", "desc": "" },
+    { "name": "Heavy Leather Helm", "desc": "" },
+    { "name": "Heavy Leather Leggings", "desc": "" },
+    { "name": "Heavy Leather Pauldrons", "desc": "" },
+    { "name": "Heavy Leather Shoulders", "desc": "" },
+    { "name": "Heavy Leather Tunic", "desc": "" }
+  ],
+  "Blacksmithing": [
+    { "name": "Titanium Band", "desc": "" },
+    { "name": "Titanium Buckle", "desc": "" },
+    { "name": "Titanium Chain", "desc": "" },
+    { "name": "Titanium Cuirass", "desc": "" },
+    { "name": "Titanium Dagger", "desc": "" },
+    { "name": "Titanium Gauntlets", "desc": "" },
+    { "name": "Titanium Helm", "desc": "" },
+    { "name": "Titanium Leggings", "desc": "" },
+    { "name": "Titanium Pauldrons", "desc": "" },
+    { "name": "Titanium Shield", "desc": "" },
+    { "name": "Titanium Sword", "desc": "" }
+  ],
+  "Tailoring": [
+    { "name": "Felcloth Belt", "desc": "" },
+    { "name": "Felcloth Bracers", "desc": "" },
+    { "name": "Felcloth Boots", "desc": "" },
+    { "name": "Felcloth Chestpiece", "desc": "" },
+    { "name": "Felcloth Gloves", "desc": "" },
+    { "name": "Felcloth Helm", "desc": "" },
+    { "name": "Felcloth Leggings", "desc": "" },
+    { "name": "Felcloth Pauldrons", "desc": "" },
+    { "name": "Felcloth Shoulders", "desc": "" },
+    { "name": "Felcloth Tunic", "desc": "" }
+  ],
+  "Cooking": [
+    { "name": "Smoked Salmon", "desc": "+5 Sta" },
+    { "name": "Smoked Trout", "desc": "+5 Sta" },
+    { "name": "Grilled Lobster", "desc": "+10 Sta" },
+    { "name": "Boiled Lobster", "desc": "+10 Sta" }
+  ]
+}   
