@@ -1,9 +1,9 @@
 {
   "Alchemy": [
-    { "name": "Elixir of the Mongoose", "desc": "+25 Agi, +2% Crit" },
+    { "name": "Elixir of the Mongoose", "desc": "+25 Agi, +2% Crit" }
   ],
   "Engineering": [
-    { "name": "Goblin Rocket Launcher Mk II", "desc": "" },
+    { "name": "Goblin Rocket Launcher Mk II", "desc": "" }
   ],
   "Enchanting": [
     { "name": "Enchant Weapon – Minor Mana Oil", "desc": "+10 Mp5, +20 Addheal" },
@@ -40,15 +40,15 @@
     { "name": "Enchant Offhand – Wisdom", "desc": "+6 Intellect, +5 Spirit" }
   ],  
   "Leatherworking": [
-    { "name": "Heavy Leather Belt", "desc": "" },
+    { "name": "Heavy Leather Belt", "desc": "" }
   ],
   "Blacksmithing": [
-    { "name": "Titanium Band", "desc": "" },
+    { "name": "Titanium Band", "desc": "" }
   ],
   "Tailoring": [
-    { "name": "Felcloth Belt", "desc": "" },
+    { "name": "Felcloth Belt", "desc": "" }
   ],
   "Cooking": [
-    { "name": "Smoked Salmon", "desc": "+5 Sta" },
+    { "name": "Smoked Salmon", "desc": "+5 Sta" }
   ]
 }   
