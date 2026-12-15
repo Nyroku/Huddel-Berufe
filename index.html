@@ -5,311 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WoW Forever – Professions & Recipes</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Cinzel:wght@400;600;700&display=swap');
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: #0c1117;
-    background-image: radial-gradient(ellipse at top, #141e2a 0%, #0c1117 70%);
-    color: #d4dce6;
-    font-family: 'Cinzel', serif;
-    min-height: 100vh;
-  }
-
-  /* ── Top Bar ── */
-  .top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 24px;
-    background: #090d12;
-    border-bottom: 1px solid #1e2a3a;
-  }
-  .top-bar .logo {
-    font-family: 'Uncial Antiqua', serif;
-    font-size: 1.1rem;
-    color: #c8a84b;
-    text-shadow: 0 0 8px rgba(200,168,75,.3);
-  }
-  .top-bar .raid-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: linear-gradient(180deg, #1a2535, #111a25);
-    border: 1px solid #2a3a4a;
-    color: #8ab4d4;
-    padding: 7px 16px;
-    font-family: 'Cinzel', serif;
-    font-size: .78rem;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: all .2s;
-  }
-  .top-bar .raid-link:hover {
-    background: linear-gradient(180deg, #253545, #1a2a3a);
-    border-color: #4a7a9a;
-    color: #a8d4f4;
-    box-shadow: 0 0 10px rgba(100,180,240,.15);
-  }
-
-  /* ── Header ── */
-  header {
-    text-align: center; padding: 30px 20px 12px;
-    border-bottom: 1px solid #1e2a3a;
-    background: linear-gradient(180deg, #090d12 0%, #0c1117 100%);
-  }
-  header h1 {
-    font-family: 'Uncial Antiqua', serif;
-    font-size: 2.2rem; color: #c8a84b;
-    text-shadow: 0 0 12px rgba(200,168,75,.25), 0 2px 4px #000;
-    letter-spacing: 2px;
-  }
-  header p { color: #6a7a8a; font-size: .82rem; margin-top: 5px; font-style: italic; }
-
-  /* ── Char Form ── */
-  .char-form {
-    max-width: 620px; margin: 22px auto; padding: 16px 20px;
-    background: linear-gradient(135deg, #111a25, #0c141e);
-    border: 1px solid #2a3a4a; border-radius: 6px;
-    display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; justify-content: center;
-    box-shadow: inset 0 0 20px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.4);
-  }
-  .char-form label {
-    display: block; font-size: .68rem; color: #6a7a8a;
-    margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1.5px;
-  }
-  .char-form input, .char-form select {
-    background: #080c10; border: 1px solid #2a3a4a; color: #d4dce6;
-    padding: 8px 12px; font-family: 'Cinzel', serif; font-size: .88rem;
-    border-radius: 3px; width: 170px;
-  }
-  .char-form input:focus, .char-form select:focus {
-    outline: none; border-color: #c8a84b; box-shadow: 0 0 6px rgba(200,168,75,.2);
-  }
-  .char-form button {
-    background: linear-gradient(180deg, #2a3545, #1a2535);
-    border: 1px solid #3a4a5a; color: #c8a84b;
-    padding: 8px 22px; font-family: 'Cinzel', serif; font-size: .82rem; font-weight: 700;
-    cursor: pointer; border-radius: 3px; transition: all .2s; letter-spacing: 1px;
-  }
-  .char-form button:hover {
-    background: linear-gradient(180deg, #354555, #2a3a4a);
-    box-shadow: 0 0 10px rgba(200,168,75,.2);
-  }
-  .char-info {
-    text-align: center; margin-top: 8px; font-size: .82rem;
-    color: #6a7a8a; min-height: 1.3em;
-  }
-
-  /* ── Tabs ── */
-  .tabs-container { max-width: 1100px; margin: 22px auto; padding: 0 15px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; }
-  .tab-btn {
-    background: linear-gradient(180deg, #111a25, #0c141e);
-    border: 1px solid #2a3a4a; border-bottom: none;
-    color: #6a7a8a; padding: 10px 16px;
-    font-family: 'Cinzel', serif; font-size: .78rem; font-weight: 600;
-    cursor: pointer; border-radius: 4px 4px 0 0; transition: all .2s; white-space: nowrap;
-  }
-  .tab-btn:hover { color: #c8a84b; background: #162030; }
-  .tab-btn.active {
-    color: #c8a84b; background: #0e1620;
-    border-color: #c8a84b; box-shadow: 0 -2px 8px rgba(200,168,75,.1);
-  }
-
-  /* ── Tab Content ── */
-  .tab-content {
-    display: none;
-    background: linear-gradient(135deg, #0e1620, #0a1018);
-    border: 1px solid #2a3a4a; border-radius: 0 5px 5px 5px;
-    padding: 20px; min-height: 280px;
-    box-shadow: inset 0 0 30px rgba(0,0,0,.5);
-  }
+  body { background: #121212; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; margin: 0; touch-action: manipulation; overflow-x: auto; }
+  h1 { color: #f5f5f5; border-bottom: 2px solid #333; padding-bottom: 10px; }
+  .hint { color: #aaa; font-size: 0.9rem; margin-bottom: 20px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .top-bar .logo { font-size: 1.1rem; color: #f5f5f5; font-weight: 600; }
+  .top-bar a { color: #aaa; text-decoration: none; font-size: 0.9rem; padding: 6px 14px; border: 1px solid #333; border-radius: 4px; transition: all .2s; }
+  .top-bar a:hover { color: #fff; border-color: #555; background: #1a1a1a; }
+  .char-form { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 10px; }
+  .char-form label { display: block; font-size: 0.75rem; color: #888; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .char-form input, .char-form select { background: #1a1a1a; border: 1px solid #333; color: #e0e0e0; padding: 8px 12px; font-family: inherit; font-size: 0.9rem; border-radius: 4px; width: 170px; }
+  .char-form input:focus, .char-form select:focus { outline: none; border-color: #555; }
+  .char-form button { background: #2a2a2a; border: 1px solid #444; color: #e0e0e0; padding: 8px 22px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; border-radius: 4px; transition: all .2s; }
+  .char-form button:hover { background: #333; border-color: #555; }
+  .char-info { color: #aaa; font-size: 0.85rem; margin-bottom: 20px; min-height: 1.3em; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 0; }
+  .tab-btn { background: #1a1a1a; border: 1px solid #333; border-bottom: none; color: #888; padding: 9px 16px; font-family: inherit; font-size: 0.82rem; font-weight: 500; cursor: pointer; border-radius: 4px 4px 0 0; transition: all .2s; }
+  .tab-btn:hover { color: #ccc; background: #222; }
+  .tab-btn.active { color: #f5f5f5; background: #1e1e1e; border-color: #444; }
+  .tab-content { display: none; background: #1a1a1a; border: 1px solid #333; border-radius: 0 4px 4px 4px; padding: 18px; min-height: 250px; }
   .tab-content.active { display: block; }
-  .tab-content h2 {
-    color: #c8a84b; font-size: 1.1rem; margin-bottom: 14px;
-    padding-bottom: 8px; border-bottom: 1px solid #1e2a3a;
-    text-shadow: 0 0 6px rgba(200,168,75,.15);
-  }
-
-  /* ── Add Recipe ── */
-  .add-recipe-form {
-    display: flex; gap: 8px; margin-bottom: 16px; align-items: center;
-    padding: 10px; background: rgba(20,40,25,.4); border: 1px dashed #2a6a4a; border-radius: 4px;
-  }
-  .add-recipe-form input {
-    background: #080c10; border: 1px solid #2a6a4a; color: #d4dce6;
-    padding: 6px 10px; font-family: 'Cinzel', serif; font-size: .8rem; border-radius: 3px; flex: 1;
-  }
-  .add-recipe-form input:focus { outline: none; border-color: #4aba8a; box-shadow: 0 0 5px rgba(80,200,140,.15); }
-  .add-recipe-form button {
-    background: linear-gradient(180deg, #1a3a2a, #122a1e);
-    border: 1px solid #2a6a4a; color: #4aba8a;
-    padding: 6px 14px; font-family: 'Cinzel', serif; font-size: .76rem; font-weight: 600;
-    cursor: pointer; border-radius: 3px; transition: all .2s; white-space: nowrap;
-  }
-  .add-recipe-form button:hover { background: #2a4a3a; box-shadow: 0 0 6px rgba(80,200,140,.2); }
-
-  /* ── Recipe List ── */
-  .recipe-list { list-style: none; columns: 2; column-gap: 28px; }
+  .tab-content h2 { color: #f5f5f5; font-size: 1rem; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #2a2a2a; }
+  .recipe-list { list-style: none; padding: 0; columns: 2; column-gap: 24px; }
   @media (max-width: 700px) { .recipe-list { columns: 1; } }
-
-  .recipe-item {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 7px 10px; margin-bottom: 4px;
-    background: rgba(12,20,30,.8); border: 1px solid #1a2535;
-    border-radius: 3px; cursor: pointer; transition: all .15s; break-inside: avoid;
-  }
-  .recipe-item:hover { background: rgba(20,32,45,.9); border-color: #2a4a6a; }
-  .recipe-item.custom { border-color: #2a6a4a; background: rgba(12,28,18,.7); }
-  .recipe-item.custom:hover { background: rgba(20,40,28,.8); }
-
-  .recipe-name { font-size: .82rem; color: #c0c8d4; }
-  .recipe-desc { font-size: .68rem; color: #4aba8a; margin-left: 7px; font-style: italic; }
-
+  .recipe-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; margin-bottom: 4px; background: #161616; border: 1px solid #252525; border-radius: 3px; cursor: pointer; transition: all .15s; break-inside: avoid; }
+  .recipe-item:hover { background: #1e1e1e; border-color: #3a3a3a; }
+  .recipe-name { font-size: 0.82rem; color: #ccc; }
+  .recipe-desc { font-size: 0.72rem; color: #6aba6a; margin-left: 6px; font-style: italic; }
   .claimers { display: flex; flex-wrap: wrap; gap: 3px; max-width: 50%; justify-content: flex-end; align-items: center; }
-  .claimer-tag {
-    font-size: .68rem; padding: 2px 6px; border-radius: 3px;
-    background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.1);
-    white-space: nowrap; display: inline-flex; align-items: center; gap: 3px;
-  }
-  .claimer-tag .remove-btn {
-    cursor: pointer; color: #c44; font-size: .72rem;
-    line-height: 1; opacity: .5; transition: opacity .15s;
-  }
+  .claimer-tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 3px; background: #111; border: 1px solid #333; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; }
+  .claimer-tag .remove-btn { cursor: pointer; color: #c44; font-size: 0.72rem; line-height: 1; opacity: .5; transition: opacity .15s; }
   .claimer-tag .remove-btn:hover { opacity: 1; }
-
-  /* ── Admin Actions ── */
-  .admin-actions { display: flex; gap: 3px; margin-left: 5px; }
-  .admin-btn {
-    font-size: .62rem; padding: 2px 5px; border-radius: 3px;
-    cursor: pointer; transition: all .15s; font-family: 'Cinzel', serif; font-weight: 600;
-  }
-  .admin-btn.promote {
-    background: rgba(200,168,75,.1); border: 1px solid #4a3a20; color: #c8a84b;
-  }
-  .admin-btn.promote:hover { background: rgba(200,168,75,.25); }
-  .admin-btn.delete {
-    background: rgba(180,50,50,.1); border: 1px solid #5a2a2a; color: #c88;
-  }
-  .admin-btn.delete:hover { background: rgba(180,50,50,.25); }
-
-  .empty-msg {
-    text-align: center; color: #3a4a5a; font-size: .82rem; padding: 35px;
-    font-style: italic;
-  }
-
-  /* ── Admin Section ── */
-  .admin-section {
-    max-width: 620px; margin: 35px auto 20px; padding: 16px 20px;
-    background: linear-gradient(135deg, #1a0e0e, #100808);
-    border: 1px solid #4a2a2a; border-radius: 6px;
-    box-shadow: inset 0 0 20px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.4);
-  }
-  .admin-section h3 {
-    font-family: 'Uncial Antiqua', serif;
-    color: #b84444; font-size: .95rem; margin-bottom: 10px;
-    text-shadow: 0 0 6px rgba(180,50,50,.2);
-  }
-  .admin-section .admin-row {
-    display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; justify-content: center;
-  }
-  .admin-section label {
-    display: block; font-size: .63rem; color: #8a5050;
-    margin-bottom: 3px; text-transform: uppercase; letter-spacing: 1px;
-  }
-  .admin-section input {
-    background: #080404; border: 1px solid #4a2a2a; color: #d4dce6;
-    padding: 7px 12px; font-family: 'Cinzel', serif; font-size: .82rem;
-    border-radius: 3px; width: 150px;
-  }
-  .admin-section input:focus { outline: none; border-color: #b84444; box-shadow: 0 0 6px rgba(180,50,50,.15); }
-  .admin-section button {
-    background: linear-gradient(180deg, #2a1515, #1a0e0e);
-    border: 1px solid #5a2a2a; color: #b84444;
-    padding: 7px 18px; font-family: 'Cinzel', serif; font-size: .78rem; font-weight: 700;
-    cursor: pointer; border-radius: 3px; transition: all .2s;
-  }
-  .admin-section button:hover {
-    background: linear-gradient(180deg, #3a2020, #2a1515);
-    box-shadow: 0 0 8px rgba(180,50,50,.2);
-  }
-  .admin-status {
-    text-align: center; margin-top: 8px; font-size: .78rem;
-    color: #8a5050; min-height: 1.2em;
-  }
-  .admin-status.active { color: #b84444; }
-
-  footer { text-align: center; padding: 20px; font-size: .68rem; color: #2a3a4a; margin-top: 25px; }
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: #0c1117; }
-  ::-webkit-scrollbar-thumb { background: #2a3a4a; border-radius: 4px; }
+  .empty-msg { text-align: center; color: #555; font-size: 0.85rem; padding: 35px; font-style: italic; }
+  .loading { text-align: center; color: #555; padding: 60px; font-size: 0.9rem; }
+  footer { text-align: center; padding: 20px; font-size: 0.7rem; color: #444; margin-top: 25px; }
 </style>
 </head>
 <body>
 
-<!-- ── Top Bar ── -->
 <div class="top-bar">
-  <span class="logo">WoW Forever</span>
-  <a href="https://nyroku.github.io/wow_forever_raid_planer/" target="_blank" class="raid-link">⚔ Raid Planner</a>
+  <span class="logo">WoW Forever – Professions</span>
+  <a href="https://nyroku.github.io/wow_forever_raid_planer/" target="_blank">⚔ Raid Planner →</a>
 </div>
 
-<header>
-  <h1>Professions & Recipes</h1>
-  <p>Endgame Recipe Tracker</p>
-</header>
+<h1>Professions & Recipes</h1>
+<p class="hint">Klicke auf ein Rezept um es zu claimen. Alle Claims sind global sichtbar.</p>
 
 <div class="char-form">
-  <div>
-    <label>Name</label>
-    <input type="text" id="charName" placeholder="Your Name" maxlength="20">
-  </div>
-  <div>
-    <label>Class</label>
-    <select id="charClass">
-      <option value="">– select –</option>
-      <option value="Warrior">Warrior</option>
-      <option value="Paladin">Paladin</option>
-      <option value="Hunter">Hunter</option>
-      <option value="Rogue">Rogue</option>
-      <option value="Priest">Priest</option>
-      <option value="Death Knight">Death Knight</option>
-      <option value="Shaman">Shaman</option>
-      <option value="Mage">Mage</option>
-      <option value="Warlock">Warlock</option>
-      <option value="Monk">Monk</option>
-      <option value="Druid">Druid</option>
-      <option value="Demon Hunter">Demon Hunter</option>
-    </select>
-  </div>
+  <div><label>Name</label><input type="text" id="charName" placeholder="Your Name" maxlength="20"></div>
+  <div><label>Class</label><select id="charClass">
+    <option value="">– select –</option>
+    <option value="Warrior">Warrior</option>
+    <option value="Paladin">Paladin</option>
+    <option value="Hunter">Hunter</option>
+    <option value="Rogue">Rogue</option>
+    <option value="Priest">Priest</option>
+    <option value="Death Knight">Death Knight</option>
+    <option value="Shaman">Shaman</option>
+    <option value="Mage">Mage</option>
+    <option value="Warlock">Warlock</option>
+    <option value="Monk">Monk</option>
+    <option value="Druid">Druid</option>
+    <option value="Demon Hunter">Demon Hunter</option>
+  </select></div>
   <button onclick="saveChar()">LOGIN</button>
 </div>
 <div class="char-info" id="charInfo"></div>
 
-<div class="tabs-container">
-  <div class="tabs" id="tabs"></div>
-  <div id="tabPanels"></div>
-</div>
-
-<!-- ── Admin Section ── -->
-<div class="admin-section">
-  <h3>⚙ Admin</h3>
-  <div class="admin-row">
-    <div>
-      <label>Password</label>
-      <input type="password" id="adminPass" placeholder="••••••••">
-    </div>
-    <button onclick="adminLogin()">ADMIN LOGIN</button>
-  </div>
-  <div class="admin-status" id="adminStatus"></div>
+<div id="mainContent">
+  <div class="loading">Loading…</div>
 </div>
 
 <footer>WoW Forever – Fan Project | Not affiliated with Blizzard Entertainment</footer>
 
-<script>
-const ADMIN_PASSWORD = 'forever';
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDPJ0VU8BBXC-6T2rGdA2JacbSJoC8ttdQ",
+  authDomain: "wow-forever-claims.firebaseapp.com",
+  projectId: "wow-forever-claims",
+  storageBucket: "wow-forever-claims.firebasestorage.app",
+  messagingSenderId: "315281153031",
+  appId: "1:315281153031:web:fb8bdb3f0d2c4747e85ea2"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
 const classColors = {
   'Warrior':'#C79C6E','Paladin':'#F58CBA','Hunter':'#ABD473','Rogue':'#FFF569',
@@ -317,83 +99,116 @@ const classColors = {
   'Warlock':'#9482C9','Monk':'#00FF98','Druid':'#FF7D0A','Demon Hunter':'#A330C0'
 };
 
-const professions = {
-  'Alchemy': [],
-  'Engineering': [],
-  'Enchanting': [],
-  'Leatherworking': [],
-  'Blacksmithing': [],
-  'Tailoring': [],
-  'Cooking': []
-};
-
+let professions = {};
+let profKeys = [];
 let charName = localStorage.getItem('wow_charName') || '';
 let charClass = localStorage.getItem('wow_charClass') || '';
-let claims = JSON.parse(localStorage.getItem('wow_claims') || '{}');
-let customRecipes = JSON.parse(localStorage.getItem('wow_customRecipes') || '{}');
-let isAdmin = sessionStorage.getItem('wow_admin') === '1';
+let allClaims = {}; // { "Prof|Recipe": [{name, color, class}, ...] }
 
-const tabsEl = document.getElementById('tabs');
-const panelsEl = document.getElementById('tabPanels');
-const profKeys = Object.keys(professions);
+// ── Load recipes.json + build UI ──
+async function init() {
+  try {
+    const res = await fetch('recipes.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    professions = await res.json();
+    const defaults = ['Alchemy','Engineering','Enchanting','Leatherworking','Blacksmithing','Tailoring','Cooking'];
+    defaults.forEach(k => { if (!professions[k]) professions[k] = []; });
+    profKeys = Object.keys(professions);
+    buildTabs();
+    await loadClaims();
+    buildRecipeLists();
+  } catch (err) {
+    document.getElementById('mainContent').innerHTML =
+      `<div class="loading" style="color:#c44;">⚠ recipes.json not found.<br><small>${err.message}</small></div>`;
+  }
+}
 
-profKeys.forEach((prof, i) => {
-  const btn = document.createElement('button');
-  btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
-  btn.textContent = prof;
-  btn.onclick = (e) => switchTab(e, prof);
-  tabsEl.appendChild(btn);
+// ── Load all claims from Firestore ──
+async function loadClaims() {
+  allClaims = {};
+  for (const prof of profKeys) {
+    for (const r of (professions[prof] || [])) {
+      const key = prof + '|' + r.name;
+      try {
+        const snap = await getDoc(doc(db, 'claims', key));
+        if (snap.exists() && snap.data().claimers) {
+          allClaims[key] = snap.data().claimers;
+        }
+      } catch (e) { /* skip */ }
+    }
+  }
+}
 
-  const panel = document.createElement('div');
-  panel.className = 'tab-content' + (i === 0 ? ' active' : '');
-  panel.id = 'panel-' + i;
-  panel.dataset.prof = prof;
+// ── Build Tabs ──
+function buildTabs() {
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+  const tabsEl = document.createElement('div');
+  tabsEl.className = 'tabs';
+  main.appendChild(tabsEl);
+  const panelsEl = document.createElement('div');
+  main.appendChild(panelsEl);
 
-  const addForm = document.createElement('div');
-  addForm.className = 'add-recipe-form';
-  addForm.id = 'addForm-' + i;
-  addForm.innerHTML = `
-    <input type="text" id="addName-${i}" placeholder="Recipe name…" maxlength="60">
-    <input type="text" id="addDesc-${i}" placeholder="Description (e.g. +25 Agi)" maxlength="40">
-    <button onclick="addCustomRecipe(${i})">+ Add</button>
-  `;
-  panel.appendChild(addForm);
+  profKeys.forEach((prof, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = prof;
+    btn.onclick = (e) => switchTab(e, prof);
+    tabsEl.appendChild(btn);
 
-  const h2 = document.createElement('h2');
-  h2.textContent = `📜 ${prof}`;
-  panel.appendChild(h2);
+    const panel = document.createElement('div');
+    panel.className = 'tab-content' + (i === 0 ? ' active' : '');
+    panel.id = 'panel-' + i;
 
-  const ul = document.createElement('ul');
-  ul.className = 'recipe-list';
-  ul.id = 'list-' + i;
-  panel.appendChild(ul);
-  panelsEl.appendChild(panel);
-});
+    const h2 = document.createElement('h2');
+    h2.textContent = prof;
+    panel.appendChild(h2);
 
+    const ul = document.createElement('ul');
+    ul.className = 'recipe-list';
+    ul.id = 'list-' + i;
+    panel.appendChild(ul);
+    panelsEl.appendChild(panel);
+  });
+}
+
+// ── Build Recipe Lists ──
 function buildRecipeLists() {
   profKeys.forEach((prof, pi) => {
     const list = document.getElementById('list-' + pi);
+    if (!list) return;
     list.innerHTML = '';
-    const all = [...professions[prof], ...(customRecipes[prof] || [])];
-    if (all.length === 0) {
-      list.innerHTML = '<li class="empty-msg">No recipes yet – add one above.</li>';
+    const recipes = professions[prof] || [];
+    if (recipes.length === 0) {
+      list.innerHTML = '<li class="empty-msg">No recipes yet.</li>';
       return;
     }
-    all.forEach((r, ri) => {
+    recipes.forEach((r, ri) => {
       const li = document.createElement('li');
-      li.className = 'recipe-item' + (r.custom ? ' custom' : '');
+      li.className = 'recipe-item';
       li.innerHTML = `
         <span class="recipe-name">${r.name}${r.desc ? `<span class="recipe-desc">${r.desc}</span>` : ''}</span>
         <span class="claimers" id="claim-${pi}-${ri}"></span>
       `;
-      li.onclick = (e) => {
-        if (e.target.classList.contains('remove-btn') || e.target.classList.contains('admin-btn')) return;
-        claimRecipe(prof, r.name, pi, ri);
-      };
+      li.onclick = () => claimRecipe(prof, r.name, pi, ri);
       list.appendChild(li);
     });
   });
   renderClaims();
+}
+
+function renderClaims() {
+  profKeys.forEach((prof, pi) => {
+    (professions[prof] || []).forEach((r, ri) => {
+      const key = prof + '|' + r.name;
+      const el = document.getElementById('claim-' + pi + '-' + ri);
+      if (!el) return;
+      const names = allClaims[key] || [];
+      el.innerHTML = names.map(c =>
+        `<span class="claimer-tag" style="color:${c.color}">${c.name}<span class="remove-btn" onclick="window._removeClaim(event,'${key}')">✕</span></span>`
+      ).join('');
+    });
+  });
 }
 
 function switchTab(e, prof) {
@@ -404,7 +219,8 @@ function switchTab(e, prof) {
   document.getElementById('panel-' + idx).classList.add('active');
 }
 
-function saveChar() {
+// ── Save Character ──
+window.saveChar = function() {
   charName = document.getElementById('charName').value.trim();
   charClass = document.getElementById('charClass').value;
   if (!charName || !charClass) {
@@ -415,79 +231,67 @@ function saveChar() {
   localStorage.setItem('wow_charClass', charClass);
   updateCharInfo();
   renderClaims();
-}
+};
 
 function updateCharInfo() {
   if (charName && charClass) {
     const color = classColors[charClass] || '#fff';
     document.getElementById('charInfo').innerHTML =
-      `Logged in as: <span style="color:${color};font-weight:700">${charName}</span> (${charClass})`;
+      `Logged in as: <span style="color:${color};font-weight:600">${charName}</span> (${charClass})`;
   }
 }
 
-function addCustomRecipe(pi) {
-  const name = document.getElementById('addName-' + pi).value.trim();
-  const desc = document.getElementById('addDesc-' + pi).value.trim();
-  if (!name) return;
-  const prof = profKeys[pi];
-  if (!customRecipes[prof]) customRecipes[prof] = [];
-  if (!customRecipes[prof].find(r => r.name === name)) {
-    customRecipes[prof].push({ name, desc: desc || '', custom: true });
-    localStorage.setItem('wow_customRecipes', JSON.stringify(customRecipes));
-    buildRecipeLists();
-  }
-  document.getElementById('addName-' + pi).value = '';
-  document.getElementById('addDesc-' + pi).value = '';
-}
-
-function promoteRecipe(e, pi, ri) {
-  e.stopPropagation();
-  const prof = profKeys[pi];
-  const recipe = customRecipes[prof][ri];
-  if (!professions[prof].find(r => r.name === recipe.name)) {
-    professions[prof].push({ name: recipe.name, desc: recipe.desc || '' });
-  }
-  customRecipes[prof].splice(ri, 1);
-  if (customRecipes[prof].length === 0) delete customRecipes[prof];
-  localStorage.setItem('wow_customRecipes', JSON.stringify(customRecipes));
-  buildRecipeLists();
-}
-
-function deleteRecipe(e, pi, ri) {
-  e.stopPropagation();
-  const prof = profKeys[pi];
-  const recipe = customRecipes[prof][ri];
-  const key = prof + '|' + recipe.name;
-  delete claims[key];
-  customRecipes[prof].splice(ri, 1);
-  if (customRecipes[prof].length === 0) delete customRecipes[prof];
-  localStorage.setItem('wow_customRecipes', JSON.stringify(customRecipes));
-  localStorage.setItem('wow_claims', JSON.stringify(claims));
-  buildRecipeLists();
-}
-
-function claimRecipe(prof, recipe, pi, ri) {
+// ── Claim / Remove ──
+window.claimRecipe = async function(prof, recipe, pi, ri) {
   if (!charName || !charClass) {
     document.getElementById('charInfo').textContent = '⚠ Please login first.';
     return;
   }
   const key = prof + '|' + recipe;
-  if (!claims[key]) claims[key] = [];
   const color = classColors[charClass] || '#fff';
-  if (!claims[key].find(c => c.name === charName)) {
-    claims[key].push({ name: charName, color });
-    localStorage.setItem('wow_claims', JSON.stringify(claims));
+  const entry = { name: charName, color, class: charClass };
+
+  try {
+    const ref = doc(db, 'claims', key);
+    await updateDoc(ref, { claimers: arrayUnion(entry) });
+    if (!allClaims[key]) allClaims[key] = [];
+    if (!allClaims[key].find(c => c.name === charName)) {
+      allClaims[key].push(entry);
+    }
+    renderClaims();
+  } catch (e) {
+    console.error('Claim failed:', e);
+    document.getElementById('charInfo').textContent = '⚠ Claim failed (check Firebase rules).';
   }
-  renderClaims();
+};
+
+window._removeClaim = async function(e, key) {
+  e.stopPropagation();
+  if (!charName || !charClass) return;
+  const color = classColors[charClass] || '#fff';
+  const entry = { name: charName, color, class: charClass };
+
+  try {
+    const ref = doc(db, 'claims', key);
+    await updateDoc(ref, { claimers: arrayRemove(entry) });
+    if (allClaims[key]) {
+      allClaims[key] = allClaims[key].filter(c => c.name !== charName);
+      if (allClaims[key].length === 0) delete allClaims[key];
+    }
+    renderClaims();
+  } catch (err) {
+    console.error('Remove failed:', err);
+  }
+};
+
+// ── Restore on load ──
+if (charName && charClass) {
+  document.getElementById('charName').value = charName;
+  document.getElementById('charClass').value = charClass;
+  updateCharInfo();
 }
 
-function removeClaim(e, pi, ri) {
-  e.stopPropagation();
-  const prof = profKeys[pi];
-  const all = [...professions[prof], ...(customRecipes[prof] || [])];
-  const recipe = all[ri].name;
-  const key = prof + '|' + recipe;
-  if (claims[key]) {
-    claims[key] = claims[key].filter(c => c.name !== charName);
-    if (claims[key].length === 0) delete claims[key];
-    localStorage.set   
+init();
+</script>
+</body>
+</html>   
