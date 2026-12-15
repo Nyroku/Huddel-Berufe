@@ -6,8 +6,8 @@
     { "name": "Goblin Rocket Launcher Mk II", "desc": "" }
   ],
  "Enchanting": [
-  { "name": "Enchant Weapon – Minor Mana Oil", "desc": "+10 Mp5, +20 Addheal", "category": "Weapon" },
-  { "name": "Enchant Weapon – Mana Oil", "desc": "+24 Spelldamage + Healing", "category": "Weapon" },
+  { "name": "Enchant Weapon – Lesser Mana Oil", "desc": "+10 Mp5, +20 Addheal", "category": "Oil" },
+  { "name": "Enchant Weapon – Wizard Oil", "desc": "+24 Spelldamage + Healing", "category": "Oil" },
   { "name": "Enchant Weapon – Demonslaying", "desc": "", "category": "Weapon" },
   { "name": "Enchant Weapon – Fiery Weapon", "desc": "+40 Fire Damage (Chance)", "category": "Weapon" },
   { "name": "Enchant Weapon – Greater Striking", "desc": "+4 Damage", "category": "Weapon" },
