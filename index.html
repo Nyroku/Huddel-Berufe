@@ -36,6 +36,7 @@
   .claimer-tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 3px; background: #111; border: 1px solid #333; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; }
   .claimer-tag .remove-btn { cursor: pointer; color: #c44; font-size: 0.72rem; line-height: 1; opacity: .5; transition: opacity .15s; }
   .claimer-tag .remove-btn:hover { opacity: 1; }
+  .category-header { font-weight: 600; color: #888; font-size: 0.75rem; padding: 10px 10px 4px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #2a2a2a; margin-top: 6px; break-inside: avoid; }
   .empty-msg { text-align: center; color: #555; font-size: 0.85rem; padding: 35px; font-style: italic; }
   .loading { text-align: center; color: #555; padding: 60px; font-size: 0.9rem; }
   footer { text-align: center; padding: 20px; font-size: 0.7rem; color: #444; margin-top: 25px; }
@@ -80,7 +81,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";   
+import { getFirestore, doc, getDoc, setDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDPJ0VU8BBXC-6T2rGdA2JacbSJoC8ttdQ",
@@ -103,7 +104,7 @@ let professions = {};
 let profKeys = [];
 let charName = localStorage.getItem('wow_charName') || '';
 let charClass = localStorage.getItem('wow_charClass') || '';
-let allClaims = {}; // { "Prof|Recipe": [{name, color, class}, ...] }
+let allClaims = {};
 
 // ── Load recipes.json + build UI ──
 async function init() {
@@ -172,7 +173,7 @@ function buildTabs() {
   });
 }
 
-// ── Build Recipe Lists ──
+// ── Build Recipe Lists (with category grouping) ──
 function buildRecipeLists() {
   profKeys.forEach((prof, pi) => {
     const list = document.getElementById('list-' + pi);
@@ -183,15 +184,36 @@ function buildRecipeLists() {
       list.innerHTML = '<li class="empty-msg">No recipes yet.</li>';
       return;
     }
+
+    // Group by category, preserving original index
+    const groups = {};
+    const groupOrder = [];
     recipes.forEach((r, ri) => {
-      const li = document.createElement('li');
-      li.className = 'recipe-item';
-      li.innerHTML = `
-        <span class="recipe-name">${r.name}${r.desc ? `<span class="recipe-desc">${r.desc}</span>` : ''}</span>
-        <span class="claimers" id="claim-${pi}-${ri}"></span>
-      `;
-      li.onclick = () => claimRecipe(prof, r.name, pi, ri);
-      list.appendChild(li);
+      const cat = r.category || 'Other';
+      if (!groups[cat]) {
+        groups[cat] = [];
+        groupOrder.push(cat);
+      }
+      groups[cat].push({ recipe: r, ri });
+    });
+
+    // Render groups
+    groupOrder.forEach(cat => {
+      const header = document.createElement('li');
+      header.className = 'category-header';
+      header.textContent = cat;
+      list.appendChild(header);
+
+      groups[cat].forEach(({ recipe: r, ri }) => {
+        const li = document.createElement('li');
+        li.className = 'recipe-item';
+        li.innerHTML = `
+          <span class="recipe-name">${r.name}${r.desc ? `<span class="recipe-desc">${r.desc}</span>` : ''}</span>
+          <span class="claimers" id="claim-${pi}-${ri}"></span>
+        `;
+        li.onclick = () => claimRecipe(prof, r.name, pi, ri);
+        list.appendChild(li);
+      });
     });
   });
   renderClaims();
@@ -253,27 +275,35 @@ window.claimRecipe = async function(prof, recipe, pi, ri) {
 
   try {
     const ref = doc(db, 'claims', key);
-    await setDoc(ref, { claimers: arrayUnion(entry) }, { merge: true });
-    if (!allClaims[key]) allClaims[key] = [];
-    if (!allClaims[key].find(c => c.name === charName)) {
-      allClaims[key].push(entry);
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      const claimers = snap.data().claimers || [];
+      const others = claimers.filter(c => c.name !== charName);
+      await setDoc(ref, { claimers: others }, { merge: true });
     }
+    await setDoc(ref, { claimers: arrayUnion(entry) }, { merge: true });
+
+    if (!allClaims[key]) allClaims[key] = [];
+    allClaims[key] = allClaims[key].filter(c => c.name !== charName);
+    allClaims[key].push(entry);
     renderClaims();
   } catch (e) {
     console.error('Claim failed:', e);
     document.getElementById('charInfo').textContent = '⚠ Claim failed (check Firebase rules).';
   }
-};   
+};
 
 window._removeClaim = async function(e, key) {
   e.stopPropagation();
-  if (!charName || !charClass) return;
-  const color = classColors[charClass] || '#fff';
-  const entry = { name: charName, color, class: charClass };
-
+  if (!charName) return;
   try {
     const ref = doc(db, 'claims', key);
-    await setDoc(ref, { claimers: arrayRemove(entry) }, { merge: true });
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      const claimers = snap.data().claimers || [];
+      const updated = claimers.filter(c => c.name !== charName);
+      await setDoc(ref, { claimers: updated }, { merge: true });
+    }
     if (allClaims[key]) {
       allClaims[key] = allClaims[key].filter(c => c.name !== charName);
       if (allClaims[key].length === 0) delete allClaims[key];
@@ -282,7 +312,7 @@ window._removeClaim = async function(e, key) {
   } catch (err) {
     console.error('Remove failed:', err);
   }
-};   
+};
 
 // ── Restore on load ──
 if (charName && charClass) {
