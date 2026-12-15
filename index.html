@@ -80,7 +80,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, doc, setDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";   
 
 const firebaseConfig = {
   apiKey: "AIzaSyDPJ0VU8BBXC-6T2rGdA2JacbSJoC8ttdQ",
@@ -253,7 +253,7 @@ window.claimRecipe = async function(prof, recipe, pi, ri) {
 
   try {
     const ref = doc(db, 'claims', key);
-    await updateDoc(ref, { claimers: arrayUnion(entry) });
+    await setDoc(ref, { claimers: arrayUnion(entry) }, { merge: true });
     if (!allClaims[key]) allClaims[key] = [];
     if (!allClaims[key].find(c => c.name === charName)) {
       allClaims[key].push(entry);
@@ -263,7 +263,7 @@ window.claimRecipe = async function(prof, recipe, pi, ri) {
     console.error('Claim failed:', e);
     document.getElementById('charInfo').textContent = '⚠ Claim failed (check Firebase rules).';
   }
-};
+};   
 
 window._removeClaim = async function(e, key) {
   e.stopPropagation();
@@ -273,7 +273,7 @@ window._removeClaim = async function(e, key) {
 
   try {
     const ref = doc(db, 'claims', key);
-    await updateDoc(ref, { claimers: arrayRemove(entry) });
+    await setDoc(ref, { claimers: arrayRemove(entry) }, { merge: true });
     if (allClaims[key]) {
       allClaims[key] = allClaims[key].filter(c => c.name !== charName);
       if (allClaims[key].length === 0) delete allClaims[key];
@@ -282,7 +282,7 @@ window._removeClaim = async function(e, key) {
   } catch (err) {
     console.error('Remove failed:', err);
   }
-};
+};   
 
 // ── Restore on load ──
 if (charName && charClass) {
