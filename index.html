@@ -6,44 +6,28 @@
 <title>WoW Forever – Professions & Recipes</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700&display=swap');
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     background: #1a1210;
     background-image: radial-gradient(ellipse at top, #2a1f1a 0%, #1a1210 70%);
-    color: #d4c5a0;
-    font-family: 'Cinzel', serif;
-    min-height: 100vh;
+    color: #d4c5a0; font-family: 'Cinzel', serif; min-height: 100vh;
   }
-
   header {
-    text-align: center;
-    padding: 30px 20px 10px;
+    text-align: center; padding: 30px 20px 10px;
     border-bottom: 2px solid #8b7355;
     background: linear-gradient(180deg, #0d0a08 0%, #1a1210 100%);
   }
   header h1 {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 2.4rem;
-    color: #c8aa6e;
-    text-shadow: 0 0 12px rgba(200,170,110,.4), 0 2px 4px #000;
-    letter-spacing: 2px;
+    font-family: 'Cinzel Decorative', serif; font-size: 2.4rem; color: #c8aa6e;
+    text-shadow: 0 0 12px rgba(200,170,110,.4), 0 2px 4px #000; letter-spacing: 2px;
   }
   header p { color: #8b7355; font-size: .85rem; margin-top: 4px; font-style: italic; }
 
   .char-form {
-    max-width: 600px;
-    margin: 20px auto;
-    padding: 16px 20px;
+    max-width: 600px; margin: 20px auto; padding: 16px 20px;
     background: linear-gradient(135deg, #2a2118, #1e1812);
-    border: 1px solid #5a4a35;
-    border-radius: 6px;
-    display: flex;
-    gap: 12px;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    justify-content: center;
+    border: 1px solid #5a4a35; border-radius: 6px;
+    display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; justify-content: center;
     box-shadow: inset 0 0 20px rgba(0,0,0,.5), 0 0 8px rgba(0,0,0,.3);
   }
   .char-form label {
@@ -68,10 +52,7 @@
     background: linear-gradient(180deg, #4a3f2a, #3a2f20);
     box-shadow: 0 0 10px rgba(200,170,110,.3);
   }
-  .char-info {
-    text-align: center; margin-top: 8px; font-size: .8rem;
-    color: #8b7355; min-height: 1.2em;
-  }
+  .char-info { text-align: center; margin-top: 8px; font-size: .8rem; color: #8b7355; min-height: 1.2em; }
 
   .tabs-container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; }
@@ -109,12 +90,14 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 7px 10px; margin-bottom: 4px;
     background: rgba(30,24,18,.6); border: 1px solid #2a2118;
-    border-radius: 3px; cursor: pointer; transition: all .15s;
-    break-inside: avoid;
+    border-radius: 3px; cursor: pointer; transition: all .15s; break-inside: avoid;
   }
   .recipe-item:hover { background: rgba(42,33,24,.8); border-color: #5a4a35; }
   .recipe-name { font-size: .82rem; color: #b8a880; }
   .recipe-level { font-size: .65rem; color: #5a4a35; margin-left: 6px; }
+  .recipe-item.custom { border-color: #3a5a3a; background: rgba(30,40,30,.5); }
+  .recipe-item.custom:hover { background: rgba(40,50,40,.7); }
+
   .claimers { display: flex; flex-wrap: wrap; gap: 3px; max-width: 55%; justify-content: flex-end; }
   .claimer-tag {
     font-size: .68rem; padding: 2px 6px; border-radius: 3px;
@@ -127,6 +110,30 @@
   }
   .claimer-tag .remove-btn:hover { opacity: 1; }
 
+  .add-recipe-form {
+    display: flex; gap: 8px; margin-bottom: 15px; align-items: center;
+    padding: 10px; background: rgba(20,30,20,.4); border: 1px dashed #3a5a3a; border-radius: 4px;
+  }
+  .add-recipe-form input {
+    background: #0d0a08; border: 1px solid #3a5a3a; color: #d4c5a0;
+    padding: 6px 10px; font-family: 'Cinzel', serif; font-size: .8rem; border-radius: 3px; flex: 1;
+  }
+  .add-recipe-form input[type="number"] { width: 60px; }
+  .add-recipe-form input:focus { outline: none; border-color: #6a9a6a; }
+  .add-recipe-form button {
+    background: linear-gradient(180deg, #2a3a2a, #1a2a1a);
+    border: 1px solid #4a6a4a; color: #8aba8a;
+    padding: 6px 14px; font-family: 'Cinzel', serif; font-size: .75rem;
+    cursor: pointer; border-radius: 3px; transition: all .2s; white-space: nowrap;
+  }
+  .add-recipe-form button:hover { background: #3a4a3a; box-shadow: 0 0 6px rgba(100,180,100,.2); }
+  .add-recipe-form.hidden { display: none; }
+
+  .custom-remove {
+    cursor: pointer; color: #5a8a5a; font-size: .7rem; margin-left: 4px; opacity: .5;
+  }
+  .custom-remove:hover { opacity: 1; color: #8aba8a; }
+
   footer { text-align: center; padding: 20px; font-size: .7rem; color: #3a2f20; margin-top: 30px; }
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: #1a1210; }
@@ -137,7 +144,7 @@
 
 <header>
   <h1>⚔ WoW Forever ⚔</h1>
-  <p>Professions & Recipes – Classic Edition</p>
+  <p>Professions & Recipes – Endgame Edition</p>
 </header>
 
 <div class="char-form">
@@ -163,7 +170,7 @@
       <option value="Demon Hunter">Demon Hunter</option>
     </select>
   </div>
-  <button onclick="saveChar()">Save</button>
+  <button onclick="saveChar()">LOGIN</button>
 </div>
 <div class="char-info" id="charInfo"></div>
 
@@ -176,534 +183,186 @@
 
 <script>
 const classColors = {
-  'Warrior': '#C79C6E',
-  'Paladin': '#F58CBA',
-  'Hunter': '#ABD473',
-  'Rogue': '#FFF569',
-  'Priest': '#FFFFFF',
-  'Death Knight': '#A330C0',
-  'Shaman': '#0070DD',
-  'Mage': '#69CCF0',
-  'Warlock': '#9482C9',
-  'Monk': '#00FF98',
-  'Druid': '#FF7D0A',
-  'Demon Hunter': '#A330C0'
+  'Warrior':'#C79C6E','Paladin':'#F58CBA','Hunter':'#ABD473','Rogue':'#FFF569',
+  'Priest':'#FFFFFF','Death Knight':'#A330C0','Shaman':'#0070DD','Mage':'#69CCF0',
+  'Warlock':'#9482C9','Monk':'#00FF98','Druid':'#FF7D0A','Demon Hunter':'#A330C0'
 };
 
 const professions = {
   'Alchemy': [
-    { name: 'Minor Healing Potion', level: 1 },
-    { name: 'Healing Potion', level: 20 },
-    { name: 'Greater Healing Potion', level: 35 },
-    { name: 'Super Healing Potion', level: 50 },
-    { name: 'Major Healing Potion', level: 60 },
-    { name: 'Minor Strength Potion', level: 1 },
-    { name: 'Strength Potion', level: 20 },
-    { name: 'Greater Strength Potion', level: 35 },
-    { name: 'Super Strength Potion', level: 50 },
-    { name: 'Major Strength Potion', level: 60 },
-    { name: 'Minor Agility Potion', level: 1 },
-    { name: 'Agility Potion', level: 20 },
-    { name: 'Greater Agility Potion', level: 35 },
-    { name: 'Super Agility Potion', level: 50 },
-    { name: 'Major Agility Potion', level: 60 },
-    { name: 'Minor Mana Potion', level: 1 },
-    { name: 'Mana Potion', level: 20 },
-    { name: 'Greater Mana Potion', level: 35 },
-    { name: 'Super Mana Potion', level: 50 },
-    { name: 'Major Mana Potion', level: 60 },
-    { name: 'Elixir of the Mongoose', level: 40 },
-    { name: 'Elixir of Giants', level: 55 },
-    { name: 'Elixir of the Mountain Giant', level: 60 },
-    { name: 'Elixir of Defense', level: 40 },
-    { name: 'Elixir of Water Breathing', level: 40 },
-    { name: 'Elixir of Fireproofing', level: 40 },
-    { name: 'Elixir of Giant Growth', level: 55 },
-    { name: 'Elixir of Dragon Blood', level: 60 },
-    { name: 'Alchemical Bomb', level: 1 },
-    { name: 'Alchemical Charge', level: 30 },
-    { name: 'Alchemical Flux', level: 30 },
-    { name: 'Alchemical Silver', level: 1 },
-    { name: 'Transmute: Gold to Copper', level: 1 },
-    { name: 'Transmute: Iron to Copper', level: 1 },
-    { name: 'Transmute: Mithril to Iron', level: 30 },
-    { name: 'Transmute: Adamantite to Mithril', level: 45 },
-    { name: 'Transmute: Titanite to Adamantite', level: 60 },
-    { name: 'Transmute: Water to Healing Potion', level: 35 },
-    { name: 'Transmute: Water to Mana Potion', level: 35 }
+    { name:'Super Healing Potion', level:50 },
+    { name:'Super Mana Potion', level:50 },
+    { name:'Super Strength Potion', level:50 },
+    { name:'Super Agility Potion', level:50 },
+    { name:'Super Intellect Potion', level:50 },
+    { name:'Super Stamina Potion', level:50 },
+    { name:'Super Spirit Potion', level:50 },
+    { name:'Elixir of the Mongoose', level:40 },
+    { name:'Elixir of Water Breathing', level:40 },
+    { name:'Elixir of Fireproofing', level:40 },
+    { name:'Elixir of Defense', level:40 },
+    { name:'Elixir of Giants', level:55 },
+    { name:'Elixir of Giant Growth', level:55 },
+    { name:'Elixir of Firepower', level:55 },
+    { name:'Elixir of Mana', level:55 },
+    { name:'Elixir of Wisdom', level:55 },
+    { name:'Elixir of Protection', level:55 },
+    { name:'Elixir of Mind Quickening', level:55 },
+    { name:'Elixir of Deflection', level:55 },
+    { name:'Elixir of Black Magic', level:55 },
+    { name:'Elixir of the Mountain Giant', level:60 },
+    { name:'Elixir of Dragon Blood', level:60 },
+    { name:'Transmute: Mithril to Iron', level:30 },
+    { name:'Transmute: Adamantite to Mithril', level:45 },
+    { name:'Transmute: Water to Healing Potion', level:35 },
+    { name:'Transmute: Water to Mana Potion', level:35 },
+    { name:'Alchemical Bomb', level:1 },
+    { name:'Alchemical Charge', level:30 },
+    { name:'Alchemical Flux', level:30 }
   ],
   'Engineering': [
-    { name: 'Dynamite', level: 1 },
-    { name: 'Glowing Mushroom Bomb', level: 1 },
-    { name: 'Fishing Bomb', level: 1 },
-    { name: 'Mega Bombs', level: 50 },
-    { name: 'Rocket Boots', level: 40 },
-    { name: 'Rocket Launcher', level: 50 },
-    { name: 'Glimmering Eye', level: 30 },
-    { name: 'Glimmering Eye Mk II', level: 50 },
-    { name: 'Flak Cannon', level: 50 },
-    { name: 'Flak Cannon Mk II', level: 60 },
-    { name: 'Goblin Mortar', level: 30 },
-    { name: 'Goblin Mortar Mk II', level: 50 },
-    { name: 'Goblin Sapper Charge', level: 40 },
-    { name: 'Goblin Zip Line', level: 40 },
-    { name: 'Goblin Glider', level: 30 },
-    { name: 'Goblin Glider Mk II', level: 50 },
-    { name: 'Goblin Jumper Cables', level: 30 },
-    { name: 'Goblin Death Ray', level: 60 },
-    { name: 'Goblin Mortar Shell', level: 30 },
-    { name: 'Goblin Mortar Shell Mk II', level: 50 },
-    { name: 'Goblin Rocket Launcher', level: 50 },
-    { name: 'Goblin Rocket Launcher Mk II', level: 60 },
-    { name: 'Goblin Sapper Charge', level: 40 },
-    { name: 'Goblin Turbocharger', level: 40 },
-    { name: 'Goblin Turbocharger Mk II', level: 60 },
-    { name: 'Goblin Zip Gun', level: 30 },
-    { name: 'Goblin Zip Gun Mk II', level: 50 },
-    { name: 'Goggles of Sighting', level: 30 },
-    { name: 'Goggles of Sighting Mk II', level: 50 },
-    { name: 'Goggles of Sighting Mk III', level: 60 },
-    { name: 'Guns: Hand Cannon', level: 1 },
-    { name: 'Guns: Rifle', level: 30 },
-    { name: 'Guns: Shotgun', level: 40 },
-    { name: 'Guns: SMG', level: 50 },
-    { name: 'Guns: Sniper Rifle', level: 60 },
-    { name: 'Guns: Rocket Launcher', level: 50 },
-    { name: 'Guns: Rocket Launcher Mk II', level: 60 },
-    { name: 'Guns: Flak Cannon', level: 50 },
-    { name: 'Guns: Flak Cannon Mk II', level: 60 },
-    { name: 'Guns: Mortar', level: 30 },
-    { name: 'Guns: Mortar Mk II', level: 50 }
+    { name:'Rocket Boots', level:40 },
+    { name:'Turbo Boots', level:40 },
+    { name:'Goblin Sapper Charge', level:40 },
+    { name:'Goblin Zip Line', level:40 },
+    { name:'Goggles of Sighting', level:30 },
+    { name:'Glimmering Eye', level:30 },
+    { name:'Goblin Mortar', level:30 },
+    { name:'Rocket Launcher', level:50 },
+    { name:'Flak Cannon', level:50 },
+    { name:'Goblin Mortar Mk II', level:50 },
+    { name:'Goblin Glider Mk II', level:50 },
+    { name:'Goblin Jumper Cables Mk II', level:50 },
+    { name:'Goblin Rocket Launcher', level:50 },
+    { name:'Goblin Turbocharger Mk II', level:50 },
+    { name:'Goblin Zip Gun Mk II', level:50 },
+    { name:'Goggles of Sighting Mk II', level:50 },
+    { name:'Glimmering Eye Mk II', level:50 },
+    { name:'Flak Cannon Mk II', level:60 },
+    { name:'Goblin Death Ray', level:60 },
+    { name:'Goblin Rocket Launcher Mk II', level:60 },
+    { name:'Gnome Rocket Helmet', level:50 },
+    { name:'Gnome Rocket Helmet Mk II', level:60 },
+    { name:'Gnome Turbocharger Mk II', level:60 },
+    { name:'Gnome Mortar Shell Mk II', level:50 },
+    { name:'Gnome Rocket Launcher Mk II', level:60 }
   ],
   'Enchanting': [
-    { name: 'Enchant Weapon – Minor Agility', level: 1 },
-    { name: 'Enchant Weapon – Minor Strength', level: 1 },
-    { name: 'Enchant Weapon – Minor Intellect', level: 1 },
-    { name: 'Enchant Weapon – Minor Spirit', level: 1 },
-    { name: 'Enchant Weapon – Minor Stamina', level: 1 },
-    { name: 'Enchant Weapon – Minor Healing Power', level: 1 },
-    { name: 'Enchant Weapon – Minor Damage', level: 1 },
-    { name: 'Enchant Weapon – Minor Spell Damage', level: 1 },
-    { name: 'Enchant Weapon – Agility', level: 20 },
-    { name: 'Enchant Weapon – Strength', level: 20 },
-    { name: 'Enchant Weapon – Intellect', level: 20 },
-    { name: 'Enchant Weapon – Spirit', level: 20 },
-    { name: 'Enchant Weapon – Stamina', level: 20 },
-    { name: 'Enchant Weapon – Healing Power', level: 20 },
-    { name: 'Enchant Weapon – Damage', level: 20 },
-    { name: 'Enchant Weapon – Spell Damage', level: 20 },
-    { name: 'Enchant Weapon – Greater Agility', level: 35 },
-    { name: 'Enchant Weapon – Greater Strength', level: 35 },
-    { name: 'Enchant Weapon – Greater Intellect', level: 35 },
-    { name: 'Enchant Weapon – Greater Spirit', level: 35 },
-    { name: 'Enchant Weapon – Greater Stamina', level: 35 },
-    { name: 'Enchant Weapon – Greater Healing Power', level: 35 },
-    { name: 'Enchant Weapon – Greater Damage', level: 35 },
-    { name: 'Enchant Weapon – Greater Spell Damage', level: 35 },
-    { name: 'Enchant Weapon – Super Agility', level: 50 },
-    { name: 'Enchant Weapon – Super Strength', level: 50 },
-    { name: 'Enchant Weapon – Super Intellect', level: 50 },
-    { name: 'Enchant Weapon – Super Spirit', level: 50 },
-    { name: 'Enchant Weapon – Super Stamina', level: 50 },
-    { name: 'Enchant Weapon – Super Healing Power', level: 50 },
-    { name: 'Enchant Weapon – Super Damage', level: 50 },
-    { name: 'Enchant Weapon – Super Spell Damage', level: 50 },
-    { name: 'Enchant Weapon – Major Agility', level: 60 },
-    { name: 'Enchant Weapon – Major Strength', level: 60 },
-    { name: 'Enchant Weapon – Major Intellect', level: 60 },
-    { name: 'Enchant Weapon – Major Spirit', level: 60 },
-    { name: 'Enchant Weapon – Major Stamina', level: 60 },
-    { name: 'Enchant Weapon – Major Healing Power', level: 60 },
-    { name: 'Enchant Weapon – Major Damage', level: 60 },
-    { name: 'Enchant Weapon – Major Spell Damage', level: 60 },
-    { name: 'Enchant Armor – Minor Agility', level: 1 },
-    { name: 'Enchant Armor – Minor Strength', level: 1 },
-    { name: 'Enchant Armor – Minor Intellect', level: 1 },
-    { name: 'Enchant Armor – Minor Spirit', level: 1 },
-    { name: 'Enchant Armor – Minor Stamina', level: 1 },
-    { name: 'Enchant Armor – Minor Health', level: 1 },
-    { name: 'Enchant Armor – Minor Mana', level: 1 },
-    { name: 'Enchant Armor – Agility', level: 20 },
-    { name: 'Enchant Armor – Strength', level: 20 },
-    { name: 'Enchant Armor – Intellect', level: 20 },
-    { name: 'Enchant Armor – Spirit', level: 20 },
-    { name: 'Enchant Armor – Stamina', level: 20 },
-    { name: 'Enchant Armor – Health', level: 20 },
-    { name: 'Enchant Armor – Mana', level: 20 },
-    { name: 'Enchant Armor – Greater Agility', level: 35 },
-    { name: 'Enchant Armor – Greater Strength', level: 35 },
-    { name: 'Enchant Armor – Greater Intellect', level: 35 },
-    { name: 'Enchant Armor – Greater Spirit', level: 35 },
-    { name: 'Enchant Armor – Greater Stamina', level: 35 },
-    { name: 'Enchant Armor – Greater Health', level: 35 },
-    { name: 'Enchant Armor – Greater Mana', level: 35 },
-    { name: 'Enchant Armor – Super Agility', level: 50 },
-    { name: 'Enchant Armor – Super Strength', level: 50 },
-    { name: 'Enchant Armor – Super Intellect', level: 50 },
-    { name: 'Enchant Armor – Super Spirit', level: 50 },
-    { name: 'Enchant Armor – Super Stamina', level: 50 },
-    { name: 'Enchant Armor – Super Health', level: 50 },
-    { name: 'Enchant Armor – Super Mana', level: 50 },
-    { name: 'Enchant Armor – Major Agility', level: 60 },
-    { name: 'Enchant Armor – Major Strength', level: 60 },
-    { name: 'Enchant Armor – Major Intellect', level: 60 },
-    { name: 'Enchant Armor – Major Spirit', level: 60 },
-    { name: 'Enchant Armor – Major Stamina', level: 60 },
-    { name: 'Enchant Armor – Major Health', level: 60 },
-    { name: 'Enchant Armor – Major Mana', level: 60 }
-  ],
-  'Inscription': [
-    { name: 'Inscribe: Minor Armor Rune', level: 1 },
-    { name: 'Inscribe: Minor Weapon Rune', level: 1 },
-    { name: 'Inscribe: Armor Rune', level: 20 },
-    { name: 'Inscribe: Weapon Rune', level: 20 },
-    { name: 'Inscribe: Greater Armor Rune', level: 35 },
-    { name: 'Inscribe: Greater Weapon Rune', level: 35 },
-    { name: 'Inscribe: Super Armor Rune', level: 50 },
-    { name: 'Inscribe: Super Weapon Rune', level: 50 },
-    { name: 'Inscribe: Major Armor Rune', level: 60 },
-    { name: 'Inscribe: Major Weapon Rune', level: 60 },
-    { name: 'Inscribe: Minor Agility Rune', level: 1 },
-    { name: 'Inscribe: Minor Strength Rune', level: 1 },
-    { name: 'Inscribe: Minor Intellect Rune', level: 1 },
-    { name: 'Inscribe: Minor Spirit Rune', level: 1 },
-    { name: 'Inscribe: Minor Stamina Rune', level: 1 },
-    { name: 'Inscribe: Agility Rune', level: 20 },
-    { name: 'Inscribe: Strength Rune', level: 20 },
-    { name: 'Inscribe: Intellect Rune', level: 20 },
-    { name: 'Inscribe: Spirit Rune', level: 20 },
-    { name: 'Inscribe: Stamina Rune', level: 20 },
-    { name: 'Inscribe: Greater Agility Rune', level: 35 },
-    { name: 'Inscribe: Greater Strength Rune', level: 35 },
-    { name: 'Inscribe: Greater Intellect Rune', level: 35 },
-    { name: 'Inscribe: Greater Spirit Rune', level: 35 },
-    { name: 'Inscribe: Greater Stamina Rune', level: 35 },
-    { name: 'Inscribe: Super Agility Rune', level: 50 },
-    { name: 'Inscribe: Super Strength Rune', level: 50 },
-    { name: 'Inscribe: Super Intellect Rune', level: 50 },
-    { name: 'Inscribe: Super Spirit Rune', level: 50 },
-    { name: 'Inscribe: Super Stamina Rune', level: 50 },
-    { name: 'Inscribe: Major Agility Rune', level: 60 },
-    { name: 'Inscribe: Major Strength Rune', level: 60 },
-    { name: 'Inscribe: Major Intellect Rune', level: 60 },
-    { name: 'Inscribe: Major Spirit Rune', level: 60 },
-    { name: 'Inscribe: Major Stamina Rune', level: 60 },
-    { name: 'Inscribe: Minor Healing Rune', level: 1 },
-    { name: 'Inscribe: Healing Rune', level: 20 },
-    { name: 'Inscribe: Greater Healing Rune', level: 35 },
-    { name: 'Inscribe: Super Healing Rune', level: 50 },
-    { name: 'Inscribe: Major Healing Rune', level: 60 },
-    { name: 'Inscribe: Minor Damage Rune', level: 1 },
-    { name: 'Inscribe: Damage Rune', level: 20 },
-    { name: 'Inscribe: Greater Damage Rune', level: 35 },
-    { name: 'Inscribe: Super Damage Rune', level: 50 },
-    { name: 'Inscribe: Major Damage Rune', level: 60 }
-  ],
-  'Jewelcrafting': [
-    { name: 'Cut: Carnelian', level: 1 },
-    { name: 'Cut: Amethyst', level: 1 },
-    { name: 'Cut: Citrine', level: 1 },
-    { name: 'Cut: Garnet', level: 1 },
-    { name: 'Cut: Sapphire', level: 1 },
-    { name: 'Cut: Emerald', level: 1 },
-    { name: 'Cut: Topaz', level: 1 },
-    { name: 'Cut: Aquamarine', level: 1 },
-    { name: 'Cut: Rock Crystal', level: 1 },
-    { name: 'Cut: Mithril', level: 30 },
-    { name: 'Cut: Adamantite', level: 45 },
-    { name: 'Cut: Obsidian', level: 55 },
-    { name: 'Cut: Titanite', level: 60 },
-    { name: 'Cut: Runed Diamond', level: 60 },
-    { name: 'Cut: Runed Ruby', level: 60 },
-    { name: 'Cut: Runed Topaz', level: 60 },
-    { name: 'Cut: Runed Amber', level: 60 },
-    { name: 'Cut: Runed Sapphire', level: 60 },
-    { name: 'Cut: Runed Emerald', level: 60 },
-    { name: 'Cut: Runed Amethyst', level: 60 },
-    { name: 'Cut: Runed Citrine', level: 60 },
-    { name: 'Cut: Runed Garnet', level: 60 },
-    { name: 'Cut: Runed Aquamarine', level: 60 },
-    { name: 'Cut: Runed Rock Crystal', level: 60 },
-    { name: 'Cut: Runed Obsidian', level: 60 },
-    { name: 'Cut: Runed Titanite', level: 60 }
+    { name:'Enchant Weapon – Super Agility', level:50 },
+    { name:'Enchant Weapon – Super Strength', level:50 },
+    { name:'Enchant Weapon – Super Intellect', level:50 },
+    { name:'Enchant Weapon – Super Spirit', level:50 },
+    { name:'Enchant Weapon – Super Stamina', level:50 },
+    { name:'Enchant Weapon – Super Healing Power', level:50 },
+    { name:'Enchant Weapon – Super Damage', level:50 },
+    { name:'Enchant Weapon – Super Spell Damage', level:50 },
+    { name:'Enchant Weapon – Major Agility', level:60 },
+    { name:'Enchant Weapon – Major Strength', level:60 },
+    { name:'Enchant Weapon – Major Intellect', level:60 },
+    { name:'Enchant Weapon – Major Spirit', level:60 },
+    { name:'Enchant Weapon – Major Stamina', level:60 },
+    { name:'Enchant Weapon – Major Healing Power', level:60 },
+    { name:'Enchant Weapon – Major Damage', level:60 },
+    { name:'Enchant Weapon – Major Spell Damage', level:60 },
+    { name:'Enchant Armor – Super Agility', level:50 },
+    { name:'Enchant Armor – Super Strength', level:50 },
+    { name:'Enchant Armor – Super Intellect', level:50 },
+    { name:'Enchant Armor – Super Spirit', level:50 },
+    { name:'Enchant Armor – Super Stamina', level:50 },
+    { name:'Enchant Armor – Super Health', level:50 },
+    { name:'Enchant Armor – Super Mana', level:50 },
+    { name:'Enchant Armor – Major Agility', level:60 },
+    { name:'Enchant Armor – Major Strength', level:60 },
+    { name:'Enchant Armor – Major Intellect', level:60 },
+    { name:'Enchant Armor – Major Spirit', level:60 },
+    { name:'Enchant Armor – Major Stamina', level:60 },
+    { name:'Enchant Armor – Major Health', level:60 },
+    { name:'Enchant Armor – Major Mana', level:60 }
   ],
   'Leatherworking': [
-    { name: 'Leather Belt', level: 1 },
-    { name: 'Leather Bracers', level: 1 },
-    { name: 'Leather Boots', level: 1 },
-    { name: 'Leather Chestpiece', level: 1 },
-    { name: 'Leather Gloves', level: 1 },
-    { name: 'Leather Helm', level: 1 },
-    { name: 'Leather Leggings', level: 1 },
-    { name: 'Leather Pauldrons', level: 1 },
-    { name: 'Leather Shoulders', level: 1 },
-    { name: 'Leather Tunic', level: 1 },
-    { name: 'Hardened Leather Belt', level: 10 },
-    { name: 'Hardened Leather Bracers', level: 10 },
-    { name: 'Hardened Leather Boots', level: 10 },
-    { name: 'Hardened Leather Chestpiece', level: 10 },
-    { name: 'Hardened Leather Gloves', level: 10 },
-    { name: 'Hardened Leather Helm', level: 10 },
-    { name: 'Hardened Leather Leggings', level: 10 },
-    { name: 'Hardened Leather Pauldrons', level: 10 },
-    { name: 'Hardened Leather Shoulders', level: 10 },
-    { name: 'Hardened Leather Tunic', level: 10 },
-    { name: 'Rugged Leather Belt', level: 20 },
-    { name: 'Rugged Leather Bracers', level: 20 },
-    { name: 'Rugged Leather Boots', level: 20 },
-    { name: 'Rugged Leather Chestpiece', level: 20 },
-    { name: 'Rugged Leather Gloves', level: 20 },
-    { name: 'Rugged Leather Helm', level: 20 },
-    { name: 'Rugged Leather Leggings', level: 20 },
-    { name: 'Rugged Leather Pauldrons', level: 20 },
-    { name: 'Rugged Leather Shoulders', level: 20 },
-    { name: 'Rugged Leather Tunic', level: 20 },
-    { name: 'Reinforced Leather Belt', level: 30 },
-    { name: 'Reinforced Leather Bracers', level: 30 },
-    { name: 'Reinforced Leather Boots', level: 30 },
-    { name: 'Reinforced Leather Chestpiece', level: 30 },
-    { name: 'Reinforced Leather Gloves', level: 30 },
-    { name: 'Reinforced Leather Helm', level: 30 },
-    { name: 'Reinforced Leather Leggings', level: 30 },
-    { name: 'Reinforced Leather Pauldrons', level: 30 },
-    { name: 'Reinforced Leather Shoulders', level: 30 },
-    { name: 'Reinforced Leather Tunic', level: 30 },
-    { name: 'Sturdy Leather Belt', level: 40 },
-    { name: 'Sturdy Leather Bracers', level: 40 },
-    { name: 'Sturdy Leather Boots', level: 40 },
-    { name: 'Sturdy Leather Chestpiece', level: 40 },
-    { name: 'Sturdy Leather Gloves', level: 40 },
-    { name: 'Sturdy Leather Helm', level: 40 },
-    { name: 'Sturdy Leather Leggings', level: 40 },
-    { name: 'Sturdy Leather Pauldrons', level: 40 },
-    { name: 'Sturdy Leather Shoulders', level: 40 },
-    { name: 'Sturdy Leather Tunic', level: 40 },
-    { name: 'Thick Leather Belt', level: 50 },
-    { name: 'Thick Leather Bracers', level: 50 },
-    { name: 'Thick Leather Boots', level: 50 },
-    { name: 'Thick Leather Chestpiece', level: 50 },
-    { name: 'Thick Leather Gloves', level: 50 },
-    { name: 'Thick Leather Helm', level: 50 },
-    { name: 'Thick Leather Leggings', level: 50 },
-    { name: 'Thick Leather Pauldrons', level: 50 },
-    { name: 'Thick Leather Shoulders', level: 50 },
-    { name: 'Thick Leather Tunic', level: 50 },
-    { name: 'Heavy Leather Belt', level: 60 },
-    { name: 'Heavy Leather Bracers', level: 60 },
-    { name: 'Heavy Leather Boots', level: 60 },
-    { name: 'Heavy Leather Chestpiece', level: 60 },
-    { name: 'Heavy Leather Gloves', level: 60 },
-    { name: 'Heavy Leather Helm', level: 60 },
-    { name: 'Heavy Leather Leggings', level: 60 },
-    { name: 'Heavy Leather Pauldrons', level: 60 },
-    { name: 'Heavy Leather Shoulders', level: 60 },
-    { name: 'Heavy Leather Tunic', level: 60 }
+    { name:'Thick Leather Belt', level:50 },
+    { name:'Thick Leather Bracers', level:50 },
+    { name:'Thick Leather Boots', level:50 },
+    { name:'Thick Leather Chestpiece', level:50 },
+    { name:'Thick Leather Gloves', level:50 },
+    { name:'Thick Leather Helm', level:50 },
+    { name:'Thick Leather Leggings', level:50 },
+    { name:'Thick Leather Pauldrons', level:50 },
+    { name:'Thick Leather Shoulders', level:50 },
+    { name:'Thick Leather Tunic', level:50 },
+    { name:'Heavy Leather Belt', level:60 },
+    { name:'Heavy Leather Bracers', level:60 },
+    { name:'Heavy Leather Boots', level:60 },
+    { name:'Heavy Leather Chestpiece', level:60 },
+    { name:'Heavy Leather Gloves', level:60 },
+    { name:'Heavy Leather Helm', level:60 },
+    { name:'Heavy Leather Leggings', level:60 },
+    { name:'Heavy Leather Pauldrons', level:60 },
+    { name:'Heavy Leather Shoulders', level:60 },
+    { name:'Heavy Leather Tunic', level:60 }
   ],
   'Blacksmithing': [
-    { name: 'Copper Band', level: 1 },
-    { name: 'Copper Buckle', level: 1 },
-    { name: 'Copper Chain', level: 1 },
-    { name: 'Copper Cuirass', level: 1 },
-    { name: 'Copper Dagger', level: 1 },
-    { name: 'Copper Gauntlets', level: 1 },
-    { name: 'Copper Helm', level: 1 },
-    { name: 'Copper Leggings', level: 1 },
-    { name: 'Copper Pauldrons', level: 1 },
-    { name: 'Copper Shield', level: 1 },
-    { name: 'Copper Sword', level: 1 },
-    { name: 'Iron Band', level: 10 },
-    { name: 'Iron Buckle', level: 10 },
-    { name: 'Iron Chain', level: 10 },
-    { name: 'Iron Cuirass', level: 10 },
-    { name: 'Iron Dagger', level: 10 },
-    { name: 'Iron Gauntlets', level: 10 },
-    { name: 'Iron Helm', level: 10 },
-    { name: 'Iron Leggings', level: 10 },
-    { name: 'Iron Pauldrons', level: 10 },
-    { name: 'Iron Shield', level: 10 },
-    { name: 'Iron Sword', level: 10 },
-    { name: 'Steel Band', level: 20 },
-    { name: 'Steel Buckle', level: 20 },
-    { name: 'Steel Chain', level: 20 },
-    { name: 'Steel Cuirass', level: 20 },
-    { name: 'Steel Dagger', level: 20 },
-    { name: 'Steel Gauntlets', level: 20 },
-    { name: 'Steel Helm', level: 20 },
-    { name: 'Steel Leggings', level: 20 },
-    { name: 'Steel Pauldrons', level: 20 },
-    { name: 'Steel Shield', level: 20 },
-    { name: 'Steel Sword', level: 20 },
-    { name: 'Mithril Band', level: 30 },
-    { name: 'Mithril Buckle', level: 30 },
-    { name: 'Mithril Chain', level: 30 },
-    { name: 'Mithril Cuirass', level: 30 },
-    { name: 'Mithril Dagger', level: 30 },
-    { name: 'Mithril Gauntlets', level: 30 },
-    { name: 'Mithril Helm', level: 30 },
-    { name: 'Mithril Leggings', level: 30 },
-    { name: 'Mithril Pauldrons', level: 30 },
-    { name: 'Mithril Shield', level: 30 },
-    { name: 'Mithril Sword', level: 30 },
-    { name: 'Adamantite Band', level: 45 },
-    { name: 'Adamantite Buckle', level: 45 },
-    { name: 'Adamantite Chain', level: 45 },
-    { name: 'Adamantite Cuirass', level: 45 },
-    { name: 'Adamantite Dagger', level: 45 },
-    { name: 'Adamantite Gauntlets', level: 45 },
-    { name: 'Adamantite Helm', level: 45 },
-    { name: 'Adamantite Leggings', level: 45 },
-    { name: 'Adamantite Pauldrons', level: 45 },
-    { name: 'Adamantite Shield', level: 45 },
-    { name: 'Adamantite Sword', level: 45 },
-    { name: 'Titanium Band', level: 60 },
-    { name: 'Titanium Buckle', level: 60 },
-    { name: 'Titanium Chain', level: 60 },
-    { name: 'Titanium Cuirass', level: 60 },
-    { name: 'Titanium Dagger', level: 60 },
-    { name: 'Titanium Gauntlets', level: 60 },
-    { name: 'Titanium Helm', level: 60 },
-    { name: 'Titanium Leggings', level: 60 },
-    { name: 'Titanium Pauldrons', level: 60 },
-    { name: 'Titanium Shield', level: 60 },
-    { name: 'Titanium Sword', level: 60 }
+    { name:'Adamantite Band', level:45 },
+    { name:'Adamantite Buckle', level:45 },
+    { name:'Adamantite Chain', level:45 },
+    { name:'Adamantite Cuirass', level:45 },
+    { name:'Adamantite Dagger', level:45 },
+    { name:'Adamantite Gauntlets', level:45 },
+    { name:'Adamantite Helm', level:45 },
+    { name:'Adamantite Leggings', level:45 },
+    { name:'Adamantite Pauldrons', level:45 },
+    { name:'Adamantite Shield', level:45 },
+    { name:'Adamantite Sword', level:45 },
+    { name:'Titanium Band', level:60 },
+    { name:'Titanium Buckle', level:60 },
+    { name:'Titanium Chain', level:60 },
+    { name:'Titanium Cuirass', level:60 },
+    { name:'Titanium Dagger', level:60 },
+    { name:'Titanium Gauntlets', level:60 },
+    { name:'Titanium Helm', level:60 },
+    { name:'Titanium Leggings', level:60 },
+    { name:'Titanium Pauldrons', level:60 },
+    { name:'Titanium Shield', level:60 },
+    { name:'Titanium Sword', level:60 }
   ],
   'Tailoring': [
-    { name: 'Linen Belt', level: 1 },
-    { name: 'Linen Bracers', level: 1 },
-    { name: 'Linen Boots', level: 1 },
-    { name: 'Linen Chestpiece', level: 1 },
-    { name: 'Linen Gloves', level: 1 },
-    { name: 'Linen Helm', level: 1 },
-    { name: 'Linen Leggings', level: 1 },
-    { name: 'Linen Pauldrons', level: 1 },
-    { name: 'Linen Shoulders', level: 1 },
-    { name: 'Linen Tunic', level: 1 },
-    { name: 'Wool Belt', level: 10 },
-    { name: 'Wool Bracers', level: 10 },
-    { name: 'Wool Boots', level: 10 },
-    { name: 'Wool Chestpiece', level: 10 },
-    { name: 'Wool Gloves', level: 10 },
-    { name: 'Wool Helm', level: 10 },
-    { name: 'Wool Leggings', level: 10 },
-    { name: 'Wool Pauldrons', level: 10 },
-    { name: 'Wool Shoulders', level: 10 },
-    { name: 'Wool Tunic', level: 10 },
-    { name: 'Silk Belt', level: 20 },
-    { name: 'Silk Bracers', level: 20 },
-    { name: 'Silk Boots', level: 20 },
-    { name: 'Silk Chestpiece', level: 20 },
-    { name: 'Silk Gloves', level: 20 },
-    { name: 'Silk Helm', level: 20 },
-    { name: 'Silk Leggings', level: 20 },
-    { name: 'Silk Pauldrons', level: 20 },
-    { name: 'Silk Shoulders', level: 20 },
-    { name: 'Silk Tunic', level: 20 },
-    { name: 'Magic Cloth Belt', level: 35 },
-    { name: 'Magic Cloth Bracers', level: 35 },
-    { name: 'Magic Cloth Boots', level: 35 },
-    { name: 'Magic Cloth Chestpiece', level: 35 },
-    { name: 'Magic Cloth Gloves', level: 35 },
-    { name: 'Magic Cloth Helm', level: 35 },
-    { name: 'Magic Cloth Leggings', level: 35 },
-    { name: 'Magic Cloth Pauldrons', level: 35 },
-    { name: 'Magic Cloth Shoulders', level: 35 },
-    { name: 'Magic Cloth Tunic', level: 35 },
-    { name: 'Runecloth Belt', level: 50 },
-    { name: 'Runecloth Bracers', level: 50 },
-    { name: 'Runecloth Boots', level: 50 },
-    { name: 'Runecloth Chestpiece', level: 50 },
-    { name: 'Runecloth Gloves', level: 50 },
-    { name: 'Runecloth Helm', level: 50 },
-    { name: 'Runecloth Leggings', level: 50 },
-    { name: 'Runecloth Pauldrons', level: 50 },
-    { name: 'Runecloth Shoulders', level: 50 },
-    { name: 'Runecloth Tunic', level: 50 },
-    { name: 'Felcloth Belt', level: 60 },
-    { name: 'Felcloth Bracers', level: 60 },
-    { name: 'Felcloth Boots', level: 60 },
-    { name: 'Felcloth Chestpiece', level: 60 },
-    { name: 'Felcloth Gloves', level: 60 },
-    { name: 'Felcloth Helm', level: 60 },
-    { name: 'Felcloth Leggings', level: 60 },
-    { name: 'Felcloth Pauldrons', level: 60 },
-    { name: 'Felcloth Shoulders', level: 60 },
-    { name: 'Felcloth Tunic', level: 60 }
+    { name:'Runecloth Belt', level:50 },
+    { name:'Runecloth Bracers', level:50 },
+    { name:'Runecloth Boots', level:50 },
+    { name:'Runecloth Chestpiece', level:50 },
+    { name:'Runecloth Gloves', level:50 },
+    { name:'Runecloth Helm', level:50 },
+    { name:'Runecloth Leggings', level:50 },
+    { name:'Runecloth Pauldrons', level:50 },
+    { name:'Runecloth Shoulders', level:50 },
+    { name:'Runecloth Tunic', level:50 },
+    { name:'Felcloth Belt', level:60 },
+    { name:'Felcloth Bracers', level:60 },
+    { name:'Felcloth Boots', level:60 },
+    { name:'Felcloth Chestpiece', level:60 },
+    { name:'Felcloth Gloves', level:60 },
+    { name:'Felcloth Helm', level:60 },
+    { name:'Felcloth Leggings', level:60 },
+    { name:'Felcloth Pauldrons', level:60 },
+    { name:'Felcloth Shoulders', level:60 },
+    { name:'Felcloth Tunic', level:60 }
   ],
   'Cooking': [
-    { name: 'Lightly Salted Fish', level: 1 },
-    { name: 'Smoked Salmon', level: 1 },
-    { name: 'Smoked Trout', level: 1 },
-    { name: 'Smoked Perch', level: 1 },
-    { name: 'Smoked Carp', level: 1 },
-    { name: 'Smoked Pike', level: 1 },
-    { name: 'Smoked Eel', level: 1 },
-    { name: 'Smoked Catfish', level: 1 },
-    { name: 'Smoked Dorado', level: 1 },
-    { name: 'Smoked Goldfish', level: 1 },
-    { name: 'Grilled Lobster', level: 1 },
-    { name: 'Grilled Crab', level: 1 },
-    { name: 'Boiled Crab', level: 1 },
-    { name: 'Boiled Lobster', level: 1 },
-    { name: 'Fried Crab', level: 1 },
-    { name: 'Fried Lobster', level: 1 },
-    { name: 'Grilled Lobster (II)', level: 20 },
-    { name: 'Grilled Crab (II)', level: 20 },
-    { name: 'Boiled Crab (II)', level: 20 },
-    { name: 'Boiled Lobster (II)', level: 20 },
-    { name: 'Fried Crab (II)', level: 20 },
-    { name: 'Fried Lobster (II)', level: 20 },
-    { name: 'Grilled Lobster (III)', level: 40 },
-    { name: 'Grilled Crab (III)', level: 40 },
-    { name: 'Boiled Crab (III)', level: 40 },
-    { name: 'Boiled Lobster (III)', level: 40 },
-    { name: 'Fried Crab (III)', level: 40 },
-    { name: 'Fried Lobster (III)', level: 40 },
-    { name: 'Grilled Lobster (IV)', level: 50 },
-    { name: 'Grilled Crab (IV)', level: 50 },
-    { name: 'Boiled Crab (IV)', level: 50 },
-    { name: 'Boiled Lobster (IV)', level: 50 },
-    { name: 'Fried Crab (IV)', level: 50 },
-    { name: 'Fried Lobster (IV)', level: 50 },
-    { name: 'Grilled Lobster (V)', level: 60 },
-    { name: 'Grilled Crab (V)', level: 60 },
-    { name: 'Boiled Crab (V)', level: 60 },
-    { name: 'Boiled Lobster (V)', level: 60 },
-    { name: 'Fried Crab (V)', level: 60 },
-    { name: 'Fried Lobster (V)', level: 60 }
-  ],
-  'Archaeology': [
-    { name: 'Artifact: Warrior', level: 1 },
-    { name: 'Artifact: Paladin', level: 1 },
-    { name: 'Artifact: Hunter', level: 1 },
-    { name: 'Artifact: Rogue', level: 1 },
-    { name: 'Artifact: Priest', level: 1 },
-    { name: 'Artifact: Shaman', level: 1 },
-    { name: 'Artifact: Mage', level: 1 },
-    { name: 'Artifact: Warlock', level: 1 },
-    { name: 'Artifact: Druid', level: 1 },
-    { name: 'Artifact: Engineer', level: 1 },
-    { name: 'Artifact: Alchemist', level: 1 },
-    { name: 'Artifact: Jewelcrafter', level: 1 },
-    { name: 'Artifact: Blacksmith', level: 1 },
-    { name: 'Artifact: Tailor', level: 1 },
-    { name: 'Artifact: Leatherworker', level: 1 },
-    { name: 'Artifact: Enchanter', level: 1 },
-    { name: 'Artifact: Inscriber', level: 1 },
-    { name: 'Artifact: Archaeologist', level: 1 },
-    { name: 'Artifact: Cook', level: 1 },
-    { name: 'Artifact: Miner', level: 1 },
-    { name: 'Artifact: Herbalist', level: 1 },
-    { name: 'Artifact: Alchemist (II)', level: 30 },
-    { name: 'Artifact: Jewelcrafter (II)', level: 30 },
-    { name: 'Artifact: Blacksmith (II)', level: 30 },
-    { name: 'Artifact: Tailor (II)', level: 30 },
-    { name: 'Artifact: Leatherworker (II)', level: 30 },
-    { name: 'Artifact: Enchanter (II)', level: 30 },
-    { name: 'Artifact: Inscriber (II)', level: 30 },
-    { name: 'Artifact: Archaeologist (II)', level: 30 },
-    { name: 'Artifact: Cook (II)', level: 30 },
-    { name: 'Artifact: Miner (II)', level: 30 },
-    { name: 'Artifact: Herbalist (II)', level: 30 }
+    { name:'Smoked Salmon', level:1 },
+    { name:'Smoked Trout', level:1 },
+    { name:'Smoked Perch', level:1 },
+    { name:'Smoked Carp', level:1 },
+    { name:'Smoked Pike', level:1 },
+    { name:'Smoked Eel', level:1 },
+    { name:'Smoked Catfish', level:1 },
+    { name:'Smoked Dorado', level:1 },
+    { name:'Grilled Lobster', level:1 },
+    { name:'Grilled Crab', level:1 },
+    { name:'Boiled Crab', level:1 },
+    { name:'Boiled Lobster', level:1 },
+    { name:'Fried Crab', level:1 },
+    { name:'Fried Lobster', level:1 },
+    { name:'Lightly Salted Fish', level:1 }
   ]
 };
 
@@ -711,6 +370,7 @@ const professions = {
 let charName = localStorage.getItem('wow_charName') || '';
 let charClass = localStorage.getItem('wow_charClass') || '';
 let claims = JSON.parse(localStorage.getItem('wow_claims') || '{}');
+let customRecipes = JSON.parse(localStorage.getItem('wow_customRecipes') || '{}');
 
 // ── Build Tabs ──
 const tabsEl = document.getElementById('tabs');
@@ -728,24 +388,49 @@ profKeys.forEach((prof, i) => {
   panel.className = 'tab-content' + (i === 0 ? ' active' : '');
   panel.id = 'panel-' + i;
   panel.dataset.prof = prof;
-  panel.innerHTML = `<h2>📜 ${prof} – Recipes</h2><ul class="recipe-list" id="list-${i}"></ul>`;
-  panelsEl.appendChild(panel);
 
-  const list = panel.querySelector('.recipe-list');
-  professions[prof].forEach((r, ri) => {
-    const li = document.createElement('li');
-    li.className = 'recipe-item';
-    li.innerHTML = `
-      <span class="recipe-name">${r.name} <span class="recipe-level">Lv ${r.level}</span></span>
-      <span class="claimers" id="claim-${i}-${ri}"></span>
-    `;
-    li.onclick = (e) => {
-      if (e.target.classList.contains('remove-btn')) return;
-      claimRecipe(prof, r.name, i, ri);
-    };
-    list.appendChild(li);
-  });
+  const addForm = document.createElement('div');
+  addForm.className = 'add-recipe-form hidden';
+  addForm.id = 'addForm-' + i;
+  addForm.innerHTML = `
+    <input type="text" id="addName-${i}" placeholder="Recipe name…" maxlength="60">
+    <input type="number" id="addLevel-${i}" placeholder="Lv" min="1" max="60" style="width:60px">
+    <button onclick="addCustomRecipe(${i})">+ Add</button>
+  `;
+  panel.appendChild(addForm);
+
+  const h2 = document.createElement('h2');
+  h2.textContent = `📜 ${prof} – Endgame Recipes`;
+  panel.appendChild(h2);
+
+  const ul = document.createElement('ul');
+  ul.className = 'recipe-list';
+  ul.id = 'list-' + i;
+  panel.appendChild(ul);
+  panelsEl.appendChild(panel);
 });
+
+function buildRecipeLists() {
+  profKeys.forEach((prof, pi) => {
+    const list = document.getElementById('list-' + pi);
+    list.innerHTML = '';
+    const all = [...professions[prof], ...(customRecipes[prof] || [])];
+    all.forEach((r, ri) => {
+      const li = document.createElement('li');
+      li.className = 'recipe-item' + (r.custom ? ' custom' : '');
+      li.innerHTML = `
+        <span class="recipe-name">${r.name} <span class="recipe-level">Lv ${r.level}</span>${r.custom ? `<span class="custom-remove" onclick="removeCustomRecipe(event,${pi},'${r.name.replace(/'/g,"\\'")}')" title="Remove recipe">✕</span>` : ''}</span>
+        <span class="claimers" id="claim-${pi}-${ri}"></span>
+      `;
+      li.onclick = (e) => {
+        if (e.target.classList.contains('remove-btn') || e.target.classList.contains('custom-remove')) return;
+        claimRecipe(prof, r.name, pi, ri);
+      };
+      list.appendChild(li);
+    });
+  });
+  renderClaims();
+}
 
 function switchTab(e, prof) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -765,6 +450,7 @@ function saveChar() {
   localStorage.setItem('wow_charName', charName);
   localStorage.setItem('wow_charClass', charClass);
   updateCharInfo();
+  toggleAddForms();
   renderClaims();
 }
 
@@ -772,13 +458,46 @@ function updateCharInfo() {
   if (charName && charClass) {
     const color = classColors[charClass] || '#fff';
     document.getElementById('charInfo').innerHTML =
-      `Saved: <span style="color:${color};font-weight:700">${charName}</span> (${charClass})`;
+      `Logged in as: <span style="color:${color};font-weight:700">${charName}</span> (${charClass})`;
   }
+}
+
+function toggleAddForms() {
+  const show = !!(charName && charClass);
+  profKeys.forEach((_, i) => {
+    document.getElementById('addForm-' + i).classList.toggle('hidden', !show);
+  });
+}
+
+function addCustomRecipe(pi) {
+  const name = document.getElementById('addName-' + pi).value.trim();
+  const level = parseInt(document.getElementById('addLevel-' + pi).value) || 1;
+  if (!name) return;
+  const prof = profKeys[pi];
+  if (!customRecipes[prof]) customRecipes[prof] = [];
+  if (!customRecipes[prof].find(r => r.name === name)) {
+    customRecipes[prof].push({ name, level, custom: true });
+    localStorage.setItem('wow_customRecipes', JSON.stringify(customRecipes));
+    buildRecipeLists();
+  }
+  document.getElementById('addName-' + pi).value = '';
+  document.getElementById('addLevel-' + pi).value = '';
+}
+
+function removeCustomRecipe(e, pi, name) {
+  e.stopPropagation();
+  const prof = profKeys[pi];
+  customRecipes[prof] = (customRecipes[prof] || []).filter(r => r.name !== name);
+  const key = prof + '|' + name;
+  delete claims[key];
+  localStorage.setItem('wow_customRecipes', JSON.stringify(customRecipes));
+  localStorage.setItem('wow_claims', JSON.stringify(claims));
+  buildRecipeLists();
 }
 
 function claimRecipe(prof, recipe, pi, ri) {
   if (!charName || !charClass) {
-    document.getElementById('charInfo').textContent = '⚠ Please save your name & class first.';
+    document.getElementById('charInfo').textContent = '⚠ Please login first.';
     return;
   }
   const key = prof + '|' + recipe;
@@ -794,7 +513,8 @@ function claimRecipe(prof, recipe, pi, ri) {
 function removeClaim(e, pi, ri) {
   e.stopPropagation();
   const prof = profKeys[pi];
-  const recipe = professions[prof][ri].name;
+  const all = [...professions[prof], ...(customRecipes[prof] || [])];
+  const recipe = all[ri].name;
   const key = prof + '|' + recipe;
   if (claims[key]) {
     claims[key] = claims[key].filter(c => c.name !== charName);
@@ -806,7 +526,8 @@ function removeClaim(e, pi, ri) {
 
 function renderClaims() {
   profKeys.forEach((prof, pi) => {
-    professions[prof].forEach((r, ri) => {
+    const all = [...professions[prof], ...(customRecipes[prof] || [])];
+    all.forEach((r, ri) => {
       const key = prof + '|' + r.name;
       const el = document.getElementById('claim-' + pi + '-' + ri);
       if (!el) return;
@@ -823,8 +544,9 @@ if (charName && charClass) {
   document.getElementById('charName').value = charName;
   document.getElementById('charClass').value = charClass;
   updateCharInfo();
-  renderClaims();
+  toggleAddForms();
 }
+buildRecipeLists();
 </script>
 </body>
 </html>   
